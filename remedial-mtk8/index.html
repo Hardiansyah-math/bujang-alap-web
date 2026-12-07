@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Tugas Remedial Matematika Kelas 8 — Pengiriman Tugas</title>
+    <style>
+      :root {
+        --blue-900: #1f4e79;
+        --blue-700: #2e75b6;
+        --blue-600: #2f7fc4;
+        --blue-100: #dcebf7;
+        --blue-50: #eef5fb;
+        --ink: #16324a;
+        --ink-soft: #47617a;
+        --bg: #f4f8fc;
+        --card: #ffffff;
+        --line: #cfdfec;
+        --ok: #1e7d46;
+        --ok-bg: #e7f5ec;
+        --warn: #9a6206;
+        --warn-bg: #fdf3e0;
+        --err: #b3261e;
+        --err-bg: #fdecea;
+        --amber: #e8a33d;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(31, 78, 121, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8f1f9;
+          --ink-soft: #a9c2d8;
+          --bg: #0d1b29;
+          --card: #14293d;
+          --line: #2b4a66;
+          --blue-50: #17334d;
+          --blue-100: #1d4062;
+          --ok-bg: #123626;
+          --warn-bg: #3d2f10;
+          --err-bg: #3d1a17;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, select, input, textarea { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(150deg, #1f4e79 0%, #2e75b6 78%);
+        color: #fff;
+        padding: 2rem 1.1rem 4.6rem;
+      }
+      .hero-inner { max-width: 880px; margin: 0 auto; }
+      .hero .kicker {
+        display: inline-block;
+        font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+        padding: .3rem .7rem; border-radius: 999px; margin-bottom: .9rem;
+      }
+      .hero h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 5.4vw, 2.6rem);
+        line-height: 1.15; margin: 0 0 .55rem; font-weight: 700;
+      }
+      .hero p.lead { margin: 0 0 1rem; font-size: 1rem; color: #dcebf7; max-width: 40rem; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: .45rem .9rem; font-size: .92rem; color: #eaf3fb; }
+      .hero-meta span { display: inline-flex; align-items: center; gap: .4rem; }
+      .hero-meta svg { width: 16px; height: 16px; flex: none; }
+      .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+      .chip {
+        background: #fff; color: var(--blue-900); font-weight: 700; font-size: .85rem;
+        padding: .42rem .8rem; border-radius: 999px;
+      }
+      .chip small { font-weight: 600; color: var(--blue-700); }
+
+      /* ---------- Layout ---------- */
+      main { max-width: 880px; margin: 0 auto; padding: 0 1.1rem 3rem; }
+      .deadline-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 1.1rem 1.2rem; margin-top: -3.2rem; position: relative;
+      }
+      .deadline-top { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: space-between; }
+      .deadline-top .when { font-weight: 800; color: var(--blue-900); font-size: 1.02rem; }
+      @media (prefers-color-scheme: dark) { .deadline-top .when { color: #9cc4e8; } }
+      .deadline-top .when small { display: block; font-weight: 600; color: var(--ink-soft); font-size: .85rem; }
+      .countdown { display: flex; gap: .5rem; }
+      .countdown .unit {
+        background: var(--blue-50); border: 1px solid var(--line); border-radius: 10px;
+        min-width: 62px; text-align: center; padding: .45rem .3rem;
+      }
+      .countdown .num { font-size: 1.35rem; font-weight: 800; color: var(--blue-900); line-height: 1.1; font-variant-numeric: tabular-nums; }
+      @media (prefers-color-scheme: dark) { .countdown .num { color: #bcd8f2; } }
+      .countdown .lbl { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+      .late-note {
+        display: none; margin-top: .8rem; background: var(--warn-bg); color: var(--warn);
+        border-radius: 10px; padding: .6rem .8rem; font-size: .9rem; font-weight: 600;
+      }
+      .late-note.show { display: block; }
+
+      section.step {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 1.4rem 1.25rem; margin-top: 1.4rem;
+      }
+      .step-head { display: flex; align-items: flex-start; gap: .85rem; margin-bottom: 1rem; }
+      .step-num {
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
+        background: var(--blue-700); color: #fff; font-weight: 800; font-size: 1.1rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step-head h2 { margin: 0; font-size: 1.28rem; line-height: 1.25; color: var(--blue-900); }
+      @media (prefers-color-scheme: dark) { .step-head h2 { color: #a9cdef; } }
+      .step-head p { margin: .2rem 0 0; color: var(--ink-soft); font-size: .94rem; }
+      .points {
+        margin-left: auto; flex: none; background: var(--blue-100); color: var(--blue-900);
+        font-weight: 800; font-size: .82rem; padding: .35rem .65rem; border-radius: 999px; white-space: nowrap;
+      }
+      @media (prefers-color-scheme: dark) { .points { color: #cfe4f6; } }
+
+      /* ---------- Forms ---------- */
+      .field { margin-bottom: 1rem; }
+      .field label.lbl { display: block; font-weight: 700; margin-bottom: .35rem; font-size: .95rem; }
+      .field .hint { font-size: .85rem; color: var(--ink-soft); margin-top: .3rem; }
+      input[type="text"], input[type="number"], select, textarea {
+        width: 100%; padding: .65rem .8rem; border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--card); color: var(--ink); font-size: 1rem;
+      }
+      input:focus, select:focus, textarea:focus { outline: 3px solid rgba(46,117,182,.35); border-color: var(--blue-700); }
+      textarea { resize: vertical; min-height: 96px; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+      .field-error { display: none; color: var(--err); font-size: .87rem; font-weight: 600; margin-top: .35rem; }
+      .field-error.show { display: block; }
+      .invalid { border-color: var(--err) !important; }
+
+      .variant-banner {
+        display: none; margin-top: .4rem; border-radius: 12px; padding: .9rem 1rem;
+        background: var(--blue-50); border: 1.5px dashed var(--blue-700);
+      }
+      .variant-banner.show { display: block; }
+      .variant-banner .vname { font-size: 1.25rem; font-weight: 800; color: var(--blue-900); }
+      @media (prefers-color-scheme: dark) { .variant-banner .vname { color: #bcd8f2; } }
+      .variant-banner p { margin: .25rem 0 0; font-size: .92rem; color: var(--ink-soft); }
+
+      /* ---------- Bagian A ---------- */
+      .topic-grid { display: grid; gap: 1rem; }
+      @media (min-width: 700px) { .topic-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .topic-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+      .topic-card h3 { margin: 0; font-size: 1.02rem; color: var(--blue-900); }
+      @media (prefers-color-scheme: dark) { .topic-card h3 { color: #a9cdef; } }
+      .topic-card ol { margin: 0; padding-left: 1.15rem; font-size: .9rem; color: var(--ink-soft); }
+      .topic-card ol li { margin-bottom: .3rem; }
+      .topic-card ol b { color: var(--ink); }
+      label.pick {
+        display: flex; align-items: center; gap: .6rem; margin-top: auto;
+        background: var(--blue-50); border-radius: 10px; padding: .55rem .7rem;
+        font-weight: 700; font-size: .92rem; cursor: pointer; min-height: 2.75rem;
+      }
+      label.pick input { width: 20px; height: 20px; accent-color: var(--blue-700); flex: none; }
+      .topic-card.picked { border-color: var(--blue-700); box-shadow: 0 0 0 3px rgba(46,117,182,.18); }
+      .pick-count { font-size: .9rem; font-weight: 700; margin-top: .8rem; }
+      .pick-count.bad { color: var(--err); }
+
+      .reminder {
+        background: #fffbe9; border: 1px solid #ecd9a0; border-radius: 12px; padding: .95rem 1.05rem; margin-top: 1rem;
+      }
+      @media (prefers-color-scheme: dark) { .reminder { background: #2b2410; border-color: #6b5518; } }
+      .reminder h3 { margin: 0 0 .5rem; font-size: .98rem; display: flex; align-items: center; gap: .5rem; }
+      .reminder h3 svg { width: 18px; height: 18px; color: var(--amber); flex: none; }
+      .reminder ul { margin: 0; padding-left: 1.15rem; font-size: .93rem; }
+      .reminder li { margin-bottom: .3rem; }
+      .formula { font-weight: 700; white-space: nowrap; }
+      sup { font-size: .72em; }
+
+      /* ---------- Bagian B ---------- */
+      .format-box {
+        background: var(--blue-50); border-radius: 12px; padding: .9rem 1rem; margin-bottom: 1rem; font-size: .94rem;
+      }
+      .format-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-weight: 800; color: var(--blue-900); margin-top: .4rem; }
+      @media (prefers-color-scheme: dark) { .format-flow { color: #bcd8f2; } }
+      .format-flow .arr { color: var(--blue-700); font-weight: 800; }
+      .q-list { display: grid; gap: .8rem; }
+      .q-item { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: flex; gap: .8rem; }
+      .q-no {
+        flex: none; width: 42px; height: 42px; border-radius: 10px; background: var(--blue-900); color: #fff;
+        font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: .95rem;
+      }
+      .q-item .q-topic { font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--blue-700); }
+      .q-item p { margin: .15rem 0 0; font-size: .97rem; }
+      .q-item .must-draw {
+        display: inline-block; margin-top: .45rem; background: var(--warn-bg); color: var(--warn);
+        font-size: .82rem; font-weight: 700; border-radius: 8px; padding: .3rem .55rem;
+      }
+      .need-variant {
+        border: 1.5px dashed var(--line); border-radius: 12px; padding: 1.2rem; text-align: center; color: var(--ink-soft);
+      }
+      .need-variant b { color: var(--ink); }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        border: none; cursor: pointer; border-radius: 11px; font-weight: 800;
+        padding: .7rem 1.15rem; font-size: .98rem; min-height: 2.9rem; text-decoration: none;
+      }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .btn-primary { background: var(--blue-700); color: #fff; width: 100%; font-size: 1.05rem; padding: .85rem 1.2rem; }
+      .btn-primary:hover { background: var(--blue-600); }
+      .btn-primary:disabled { background: #8fb4d4; cursor: wait; }
+      .btn-outline { background: transparent; color: var(--blue-700); border: 1.5px solid var(--blue-700); }
+      .btn-outline:hover { background: var(--blue-50); }
+      .btn-row { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+
+      /* ---------- Checklist / instructions ---------- */
+      ul.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+      ul.checklist li { display: flex; gap: .65rem; align-items: flex-start; font-size: .96rem; }
+      ul.checklist svg { width: 20px; height: 20px; flex: none; color: var(--blue-700); margin-top: .1rem; }
+      .paper-head {
+        border: 1.5px dashed var(--blue-700); border-radius: 12px; padding: .85rem 1rem; margin-bottom: 1rem;
+        font-size: .95rem; background: var(--blue-50);
+      }
+      .paper-head b { color: var(--blue-900); }
+      @media (prefers-color-scheme: dark) { .paper-head b { color: #bcd8f2; } }
+
+      /* ---------- Upload ---------- */
+      .thumbs { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .8rem; }
+      .thumb { position: relative; width: 104px; height: 104px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--blue-50); }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb button {
+        position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; min-height: 36px; border-radius: 50%;
+        border: none; background: rgba(22, 40, 58, .82); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .thumb .tno {
+        position: absolute; left: 4px; bottom: 4px; background: rgba(22,40,58,.82); color: #fff;
+        font-size: .72rem; font-weight: 700; border-radius: 6px; padding: .12rem .4rem;
+      }
+      .char-count { font-size: .85rem; color: var(--ink-soft); margin-top: .3rem; }
+      .char-count.ok { color: var(--ok); font-weight: 700; }
+      label.honest {
+        display: flex; gap: .65rem; align-items: flex-start; background: var(--blue-50);
+        border-radius: 12px; padding: .85rem .95rem; cursor: pointer; font-size: .95rem; font-weight: 600;
+      }
+      label.honest input { width: 22px; height: 22px; accent-color: var(--blue-700); flex: none; margin-top: .1rem; }
+
+      .form-msg { display: none; border-radius: 12px; padding: .9rem 1rem; margin-top: 1rem; font-size: .95rem; font-weight: 600; }
+      .form-msg.show { display: block; }
+      .form-msg.err { background: var(--err-bg); color: var(--err); }
+      .form-msg.info { background: var(--blue-50); color: var(--blue-900); border: 1px solid var(--line); }
+      @media (prefers-color-scheme: dark) { .form-msg.info { color: #cfe4f6; } }
+
+      .success-panel { display: none; text-align: center; padding: .6rem 0 .2rem; }
+      .success-panel.show { display: block; }
+      .success-panel .big-check {
+        width: 72px; height: 72px; border-radius: 50%; background: var(--ok-bg); color: var(--ok);
+        display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+      }
+      .success-panel .big-check svg { width: 38px; height: 38px; }
+      .success-panel h3 { margin: 0 0 .4rem; font-size: 1.3rem; color: var(--ok); }
+      .success-summary {
+        text-align: left; background: var(--blue-50); border-radius: 12px; padding: 1rem 1.1rem;
+        margin: 1rem auto; max-width: 430px; font-size: .97rem;
+      }
+      .success-summary div { display: flex; justify-content: space-between; gap: 1rem; padding: .28rem 0; border-bottom: 1px dashed var(--line); }
+      .success-summary div:last-child { border-bottom: none; }
+      .success-summary dt { color: var(--ink-soft); font-weight: 600; }
+      .success-summary dd { margin: 0; font-weight: 800; text-align: right; }
+      .late-flag { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: .6rem .8rem; font-weight: 700; font-size: .92rem; margin: 0 auto 1rem; max-width: 430px; }
+      .last-sent { display: none; background: var(--ok-bg); color: var(--ok); border-radius: 10px; padding: .65rem .85rem; font-size: .9rem; font-weight: 600; margin-bottom: 1rem; }
+      .last-sent.show { display: block; }
+
+      footer { max-width: 880px; margin: 0 auto; padding: 0 1.1rem 2.2rem; color: var(--ink-soft); font-size: .86rem; text-align: center; }
+      footer .ver { font-weight: 700; }
+
+      /* ---------- Print ---------- */
+      .print-only { display: none; }
+      @media print {
+        body { background: #fff; color: #000; }
+        header.hero, .deadline-card, section.step.no-print, footer, .btn-row, .no-print { display: none !important; }
+        main { padding: 0; max-width: none; }
+        section.step { box-shadow: none; border: none; padding: 0; margin: 0; }
+        .print-only { display: block; }
+        .print-head { border-bottom: 2.5px solid #1f4e79; padding-bottom: .6rem; margin-bottom: 1rem; }
+        .print-head h1 { font-size: 1.25rem; margin: 0 0 .2rem; color: #1f4e79; }
+        .print-head p { margin: .1rem 0; font-size: .9rem; }
+        .print-id { display: flex; gap: 1.6rem; flex-wrap: wrap; margin-top: .5rem; font-size: .92rem; }
+        .topic-card, .q-item, .reminder, .format-box { break-inside: avoid; border-color: #999; box-shadow: none; }
+        label.pick { display: none; }
+        .step-head .points { border: 1px solid #999; }
+        a { color: #000; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <span class="kicker">Pengiriman Tugas &bull; ASAS Ganjil 2026/2027</span>
+        <h1>Tugas Remedial Matematika Kelas 8</h1>
+        <p class="lead">Kesempatan memperbaiki nilai ASAS. Kerjakan dengan jujur di kertas, foto hasilnya, lalu kirim lewat halaman ini. Baca semua langkahnya baik-baik, ya.</p>
+        <div class="hero-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            SMP Negeri 1 Terusan Nunyai
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            Guru: Hardiansyah, S.Pd.
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Tanpa login &mdash; cukup isi nama dan kelas
+          </span>
+        </div>
+        <div class="chips">
+          <span class="chip">Bilangan Berpangkat</span>
+          <span class="chip">Teorema Pythagoras</span>
+          <span class="chip">PLSV &amp; PtLSV</span>
+          <span class="chip">Total <small>50 poin</small></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Tenggat & hitung mundur -->
+      <div class="deadline-card" role="region" aria-label="Tenggat pengumpulan">
+        <div class="deadline-top">
+          <div class="when">
+            Tenggat: Kamis, 10 Desember 2026
+            <small>pukul 20.00 WIB &mdash; kirim sebelum waktunya habis</small>
+          </div>
+          <div class="countdown" id="countdown" aria-live="off">
+            <div class="unit"><div class="num" id="cd-d">–</div><div class="lbl">Hari</div></div>
+            <div class="unit"><div class="num" id="cd-h">–</div><div class="lbl">Jam</div></div>
+            <div class="unit"><div class="num" id="cd-m">–</div><div class="lbl">Menit</div></div>
+            <div class="unit"><div class="num" id="cd-s">–</div><div class="lbl">Detik</div></div>
+          </div>
+        </div>
+        <div class="late-note" id="lateNote">Waktu tenggat sudah lewat. Kamu tetap boleh mengirim tugas ini, tetapi kirimanmu akan tercatat <b>terlambat</b>.</div>
+      </div>
+
+      <!-- LANGKAH 1 -->
+      <section class="step" id="langkah1">
+        <div class="step-head">
+          <div class="step-num">1</div>
+          <div>
+            <h2>Isi Identitasmu</h2>
+            <p>Tulis nama persis seperti di absensi kelas. Nomor absen menentukan soal yang kamu kerjakan.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="nama">Nama lengkap</label>
+          <input type="text" id="nama" autocomplete="name" placeholder="Contoh: Siti Rahmawati" />
+          <div class="field-error" id="err-nama">Nama lengkap belum diisi. Tulis namamu persis seperti di absensi.</div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="lbl" for="kelas">Kelas</label>
+            <select id="kelas">
+              <option value="">— Pilih kelas —</option>
+              <option value="VIIIA">VIII A</option>
+              <option value="VIIIB">VIII B</option>
+              <option value="VIIIC">VIII C</option>
+            </select>
+            <div class="field-error" id="err-kelas">Kelas belum dipilih.</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="absen">Nomor absen</label>
+            <input type="number" id="absen" inputmode="numeric" min="1" max="40" placeholder="Contoh: 7" />
+            <div class="field-error" id="err-absen">Nomor absen belum diisi dengan benar.</div>
+          </div>
+        </div>
+
+        <div class="variant-banner" id="variantBanner" role="status">
+          <span class="vname" id="variantName">Varian A</span>
+          <p id="variantDesc">Nomor absenmu ganjil, jadi kamu mengerjakan soal <b>Varian A</b> pada Bagian B di bawah. Pastikan varian yang kamu tulis di kertas sama dengan ini.</p>
+        </div>
+      </section>
+
+      <!-- LANGKAH 2 -->
+      <section class="step" id="langkah2">
+        <div class="print-only print-head">
+          <h1>Tugas Remedial Matematika Kelas 8 — ASAS Ganjil 2026/2027</h1>
+          <p>SMP Negeri 1 Terusan Nunyai &bull; Guru: Hardiansyah, S.Pd. &bull; Tenggat: Kamis, 10 Desember 2026 pukul 20.00 WIB</p>
+          <div class="print-id">
+            <span>Nama: <b id="printNama">………………………</b></span>
+            <span>Kelas: <b id="printKelas">………</b></span>
+            <span>No. Absen: <b id="printAbsen">………</b></span>
+            <span>Varian: <b id="printVarian">………</b></span>
+          </div>
+        </div>
+
+        <div class="step-head">
+          <div class="step-num">2</div>
+          <div>
+            <h2>Baca Soalnya</h2>
+            <p>Ada dua bagian: Bagian A (refleksi kesalahan) dan Bagian B (soal sejajar sesuai varianmu).</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" id="btnCetak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak / Simpan Soal (PDF)
+          </button>
+        </div>
+
+        <h3 style="margin:.2rem 0 .4rem; color:var(--blue-900);">Bagian A — Bedah Kesalahanku <span class="points">14 poin</span></h3>
+        <p style="margin:.2rem 0 1rem; font-size:.96rem;">Pilih <b>2 dari 3 materi</b> di bawah ini — utamakan materi yang paling membuatmu kehilangan poin saat ASAS. Untuk <b>setiap materi yang kamu pilih</b>, tuliskan tiga hal ini di kertasmu:</p>
+
+        <div class="topic-grid">
+          <div class="topic-card" data-topic="berpangkat">
+            <h3>Bilangan Berpangkat</h3>
+            <ol>
+              <li><b>Konsep yang benar</b> — tuliskan sifat-sifat pangkat yang benar dengan bahasamu sendiri.</li>
+              <li><b>Kesalahan yang sering terjadi</b> — tuliskan satu kesalahan umum, lengkap dengan contoh jawaban yang salah.</li>
+              <li><b>Contoh yang benar</b> — buat satu contoh soal sederhana, lalu selesaikan dengan langkah yang lengkap.</li>
+            </ol>
+            <label class="pick"><input type="checkbox" class="pick-topic" value="Bilangan Berpangkat" /> Saya pilih materi ini</label>
+          </div>
+          <div class="topic-card" data-topic="pythagoras">
+            <h3>Teorema Pythagoras</h3>
+            <ol>
+              <li><b>Konsep yang benar</b> — tuliskan rumus Pythagoras yang benar dan syaratnya dengan bahasamu sendiri.</li>
+              <li><b>Kesalahan yang sering terjadi</b> — tuliskan satu kesalahan umum, lengkap dengan contoh jawaban yang salah.</li>
+              <li><b>Contoh yang benar</b> — buat satu contoh soal sederhana, lalu selesaikan dengan langkah yang lengkap.</li>
+            </ol>
+            <label class="pick"><input type="checkbox" class="pick-topic" value="Teorema Pythagoras" /> Saya pilih materi ini</label>
+          </div>
+          <div class="topic-card" data-topic="plsv">
+            <h3>PLSV &amp; PtLSV</h3>
+            <ol>
+              <li><b>Konsep yang benar</b> — tuliskan aturan pindah ruas dan aturan tanda pertidaksamaan yang benar dengan bahasamu sendiri.</li>
+              <li><b>Kesalahan yang sering terjadi</b> — tuliskan satu kesalahan umum, lengkap dengan contoh jawaban yang salah.</li>
+              <li><b>Contoh yang benar</b> — buat satu contoh soal sederhana, lalu selesaikan dengan langkah yang lengkap.</li>
+            </ol>
+            <label class="pick"><input type="checkbox" class="pick-topic" value="PLSV dan PtLSV" /> Saya pilih materi ini</label>
+          </div>
+        </div>
+        <p class="pick-count" id="pickCount">Terpilih: 0 dari 2 materi yang wajib dipilih.</p>
+
+        <div class="reminder">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            Kotak Pengingat — Bilangan Berpangkat
+          </h3>
+          <ul>
+            <li><span class="formula">a<sup>m</sup> &times; a<sup>n</sup> = a<sup>m+n</sup></span> — pangkat dijumlahkan bila basis sama dan dikalikan.</li>
+            <li><span class="formula">a<sup>m</sup> : a<sup>n</sup> = a<sup>m&minus;n</sup></span> — pangkat dikurangkan bila basis sama dan dibagi.</li>
+            <li><span class="formula">(a<sup>m</sup>)<sup>n</sup> = a<sup>m&times;n</sup></span> — pangkat dari pangkat berarti pangkatnya dikalikan.</li>
+            <li><span class="formula">a<sup>&minus;n</sup> = 1/a<sup>n</sup></span> dan <span class="formula">a<sup>0</sup> = 1</span> (untuk a &ne; 0).</li>
+            <li>Notasi ilmiah: <span class="formula">a &times; 10<sup>n</sup></span> dengan <span class="formula">1 &le; a &lt; 10</span>.</li>
+          </ul>
+        </div>
+
+        <div class="reminder">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            Kotak Pengingat — Teorema Pythagoras
+          </h3>
+          <ul>
+            <li><span class="formula">c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span> — hanya berlaku bila <b>c adalah sisi miring</b> (sisi terpanjang, di depan sudut siku-siku).</li>
+            <li>Mencari sisi siku-siku: <span class="formula">b<sup>2</sup> = c<sup>2</sup> &minus; a<sup>2</sup></span> — sisi miring yang dikurangi, bukan dijumlah.</li>
+            <li>Segitiga adalah segitiga siku-siku bila <span class="formula">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></span>.</li>
+          </ul>
+        </div>
+
+        <div class="reminder">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+            Kotak Pengingat — PLSV &amp; PtLSV
+          </h3>
+          <ul>
+            <li>Pindah ruas artinya melakukan <b>operasi kebalikan</b>: ditambah menjadi dikurang, dikali menjadi dibagi, dan sebaliknya — berlaku untuk kedua ruas.</li>
+            <li>Tanda pertidaksamaan <b>berbalik hanya bila</b> kedua ruas dikali atau dibagi <b>bilangan negatif</b>. Bila dikali/dibagi bilangan positif, tanda tidak berubah.</li>
+          </ul>
+        </div>
+
+        <h3 style="margin:1.6rem 0 .4rem; color:var(--blue-900);">Bagian B — Soal Sejajar <span class="points">9 soal &times; 4 poin = 36 poin</span></h3>
+        <div class="format-box">
+          Kerjakan semua 9 soal sesuai varianmu. Setiap soal wajib ditulis dengan urutan format berikut:
+          <div class="format-flow"><span>Diketahui</span><span class="arr">&rarr;</span><span>Ditanya</span><span class="arr">&rarr;</span><span>Langkah-langkah</span><span class="arr">&rarr;</span><span>Kesimpulan</span></div>
+        </div>
+        <div id="questionArea">
+          <div class="need-variant" id="needVariant">Soal Bagian B muncul di sini setelah kamu mengisi <b>nomor absen</b> pada Langkah 1 — absen ganjil mengerjakan Varian A, absen genap mengerjakan Varian B.</div>
+          <div class="q-list" id="qList" hidden></div>
+        </div>
+      </section>
+
+      <!-- LANGKAH 3 -->
+      <section class="step no-print" id="langkah3">
+        <div class="step-head">
+          <div class="step-num">3</div>
+          <div>
+            <h2>Kerjakan di Kertas</h2>
+            <p>Tugas ini dikerjakan tulis tangan, bukan diketik. Ikuti aturan mainnya:</p>
+          </div>
+        </div>
+        <div class="paper-head">
+          Di bagian atas <b>setiap halaman</b> kertasmu, tuliskan: <b>Nama &bull; Kelas &bull; No. Absen &bull; Varian (A/B) &bull; Tanggal</b>.
+        </div>
+        <ul class="checklist">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Tulis dengan <b>pulpen</b> (bukan pensil) supaya hasil foto jelas dan tidak mudah pudar.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Tulis nomor soal dengan jelas: Bagian A (materi 1 dan 2), lalu Bagian B nomor B1 sampai B9.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Untuk soal <b>B6</b>, gambar segitiganya dan beri label sisi miringnya.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Foto kertasmu dalam posisi <b>tegak</b> (tidak miring/terbalik), di tempat <b>terang</b>, dan pastikan semua tulisan <b>terbaca</b> sebelum dikirim.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Satu halaman kertas = satu foto. Kamu boleh mengirim <b>paling banyak 3 foto</b> — atur tulisanmu supaya cukup.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- LANGKAH 4 -->
+      <section class="step no-print" id="langkah4">
+        <div class="step-head">
+          <div class="step-num">4</div>
+          <div>
+            <h2>Kirim Tugasmu</h2>
+            <p>Unggah foto hasil pekerjaanmu, lalu tekan tombol kirim. Periksa lagi identitasmu di Langkah 1 sebelum mengirim.</p>
+          </div>
+        </div>
+
+        <div id="submitForm">
+          <div class="last-sent" id="lastSent"></div>
+
+          <div class="field">
+            <label class="lbl" id="fotoLabel">Foto hasil pekerjaan (maksimal 3 foto)</label>
+            <label class="btn btn-outline" for="fotoInput" style="width:100%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Ambil / Pilih Foto
+            </label>
+            <input type="file" id="fotoInput" accept="image/*" multiple hidden />
+            <div class="hint">Ketuk untuk memilih foto dari galeri atau memotret langsung. Urutan foto mengikuti urutan halaman kertasmu.</div>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="hint" id="fotoCount">Belum ada foto dipilih.</div>
+            <div class="field-error" id="err-foto">Foto hasil pekerjaan belum dipilih. Pilih minimal 1 foto.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="materiTersulit">Materi yang paling sulit menurutmu</label>
+            <select id="materiTersulit">
+              <option value="">— Pilih materi tersulit —</option>
+              <option value="Bilangan Berpangkat">Bilangan Berpangkat</option>
+              <option value="Teorema Pythagoras">Teorema Pythagoras</option>
+              <option value="PLSV dan PtLSV">PLSV dan PtLSV</option>
+            </select>
+            <div class="field-error" id="err-materi">Materi tersulit belum dipilih.</div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="refleksi">Refleksi singkat</label>
+            <textarea id="refleksi" placeholder="Contoh: Dulu saya sering menjumlahkan pangkat saat perkalian pangkat. Sekarang saya tahu pangkatnya yang dijumlahkan bila basisnya sama, dan saya akan lebih teliti memeriksa tanda pertidaksamaan."></textarea>
+            <div class="char-count" id="refleksiCount">0 / minimal 20 karakter</div>
+            <div class="field-error" id="err-refleksi">Refleksi masih terlalu pendek. Tulis minimal 20 karakter tentang kesalahanmu dulu dan apa yang sekarang kamu pahami.</div>
+          </div>
+
+          <div class="field">
+            <label class="honest" for="jujur">
+              <input type="checkbox" id="jujur" />
+              <span>Saya menyatakan tugas ini saya kerjakan <b>sendiri</b> dengan jujur, tanpa menyalin pekerjaan teman.</span>
+            </label>
+            <div class="field-error" id="err-jujur">Centang dulu pernyataan kejujurannya sebelum mengirim.</div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnKirim">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            <span id="btnKirimText">Kirim Tugas Remedial</span>
+          </button>
+          <div class="form-msg" id="formMsg" role="alert"></div>
+        </div>
+
+        <div class="success-panel" id="successPanel">
+          <div class="big-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>Tugas Berhasil Terkirim!</h3>
+          <p style="margin:0; color:var(--ink-soft);">Terima kasih sudah mengerjakan tugas remedial ini dengan jujur. Berikut ringkasan kirimanmu:</p>
+          <dl class="success-summary">
+            <div><dt>Nama</dt><dd id="sumNama">–</dd></div>
+            <div><dt>Kelas</dt><dd id="sumKelas">–</dd></div>
+            <div><dt>No. Absen</dt><dd id="sumAbsen">–</dd></div>
+            <div><dt>Varian Soal</dt><dd id="sumVarian">–</dd></div>
+            <div><dt>Waktu Kirim</dt><dd id="sumWaktu">–</dd></div>
+          </dl>
+          <div class="late-flag" id="sumLate" hidden>Catatan: kiriman ini tercatat <b>terlambat</b> karena melewati tenggat Kamis, 10 Desember 2026 pukul 20.00 WIB.</div>
+          <button type="button" class="btn btn-outline" id="btnKirimUlang">Kirim Ulang / Perbaiki Kiriman</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Tugas Remedial Matematika Kelas 8 &bull; ASAS Ganjil 2026/2027 &bull; SMP Negeri 1 Terusan Nunyai<br />
+      Ada kendala saat mengirim? Sampaikan langsung kepada Bapak Hardiansyah, S.Pd. di sekolah.<br />
+      <span class="ver">versi halaman v2</span>
+    </footer>
+
+    <script>
+      // ============================================================
+      // PENGATURAN PENGIRIMAN
+      // Alamat Web App (Google Apps Script) diisi di sini SETELAH
+      // Web App selesai di-deploy oleh guru. Selama masih kosong,
+      // tombol kirim akan menampilkan pemberitahuan bahwa
+      // pengiriman belum dibuka.
+      var CLOUD_URL = "https://script.google.com/macros/s/AKfycbwy4hiVotgNPPxHw-gCVupvxwDKfFnLDmAD1nStY6Ppa_qa_leNlGDiBH0Mrv_ZdDn9WA/exec";
+      // ============================================================
+
+      var DEADLINE = new Date("2026-12-10T20:00:00+07:00").getTime();
+      var MAX_FOTO = 3;
+
+      var SOAL = {
+        A: [
+          { topik: "Bilangan Berpangkat", teks: "Hitunglah 3<sup>4</sup> &times; 3<sup>2</sup> : 3<sup>3</sup>. Tuliskan sifat pangkat yang kamu pakai pada setiap langkah." },
+          { topik: "Bilangan Berpangkat", teks: "Hitunglah 5<sup>&minus;2</sup> + 2<sup>&minus;1</sup>. Nyatakan hasilnya sebagai pecahan paling sederhana." },
+          { topik: "Bilangan Berpangkat", teks: "Tuliskan dalam notasi ilmiah: (a) 0,000045 dan (b) 450.000. Jelaskan arah geser komanya." },
+          { topik: "Teorema Pythagoras", teks: "Segitiga siku-siku memiliki sisi siku-siku 9 cm dan 12 cm. Tentukan panjang sisi miringnya." },
+          { topik: "Teorema Pythagoras", teks: "Segitiga siku-siku memiliki sisi miring 26 cm dan salah satu sisi siku-siku 10 cm. Tentukan panjang sisi siku-siku yang lain." },
+          { topik: "Teorema Pythagoras", teks: "Sebuah tangga sepanjang 13 m bersandar pada tembok. Kaki tangga berjarak 5 m dari kaki tembok. Berapa meter tinggi tembok yang dicapai ujung atas tangga? Gambarlah segitiganya.", gambar: true },
+          { topik: "PLSV", teks: "Tentukan penyelesaian dari 4x &minus; 7 = 21." },
+          { topik: "PLSV", teks: "Tentukan penyelesaian dari 2(x &minus; 3) = 14." },
+          { topik: "PtLSV", teks: "Harga 1 buku tulis adalah x rupiah. Ibu membeli 3 buku tulis dan membayar dengan uang Rp50.000,00. Kembalian yang diterima tidak kurang dari Rp5.000,00. (a) Tuliskan model pertidaksamaannya. (b) Tentukan harga tertinggi 1 buku tulis." }
+        ],
+        B: [
+          { topik: "Bilangan Berpangkat", teks: "Hitunglah 2<sup>5</sup> &times; 2<sup>3</sup> : 2<sup>4</sup>. Tuliskan sifat pangkat yang kamu pakai pada setiap langkah." },
+          { topik: "Bilangan Berpangkat", teks: "Hitunglah 4<sup>&minus;1</sup> + 3<sup>&minus;2</sup>. Nyatakan hasilnya sebagai pecahan paling sederhana." },
+          { topik: "Bilangan Berpangkat", teks: "Tuliskan dalam notasi ilmiah: (a) 0,0000062 dan (b) 620.000. Jelaskan arah geser komanya." },
+          { topik: "Teorema Pythagoras", teks: "Segitiga siku-siku memiliki sisi siku-siku 8 cm dan 15 cm. Tentukan panjang sisi miringnya." },
+          { topik: "Teorema Pythagoras", teks: "Segitiga siku-siku memiliki sisi miring 29 cm dan salah satu sisi siku-siku 20 cm. Tentukan panjang sisi siku-siku yang lain." },
+          { topik: "Teorema Pythagoras", teks: "Sebuah tangga sepanjang 17 m bersandar pada tembok. Kaki tangga berjarak 8 m dari kaki tembok. Berapa meter tinggi tembok yang dicapai ujung atas tangga? Gambarlah segitiganya.", gambar: true },
+          { topik: "PLSV", teks: "Tentukan penyelesaian dari 4x + 5 = 37." },
+          { topik: "PLSV", teks: "Tentukan penyelesaian dari 3(x + 2) = 27." },
+          { topik: "PtLSV", teks: "Harga 1 pulpen adalah x rupiah. Rani membeli 4 pulpen dan membayar dengan uang Rp50.000,00. Kembalian yang diterima tidak kurang dari Rp10.000,00. (a) Tuliskan model pertidaksamaannya. (b) Tentukan harga tertinggi 1 pulpen." }
+        ]
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      /* ---------- Cetak / simpan soal (PDF) ---------- */
+      $("btnCetak").addEventListener("click", function () { window.print(); });
+
+      /* ---------- Hitung mundur ---------- */
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function tickCountdown() {
+        var sisa = DEADLINE - Date.now();
+        if (sisa <= 0) {
+          $("cd-d").textContent = "0"; $("cd-h").textContent = "00";
+          $("cd-m").textContent = "00"; $("cd-s").textContent = "00";
+          $("lateNote").classList.add("show");
+          return;
+        }
+        var d = Math.floor(sisa / 86400000);
+        var h = Math.floor(sisa % 86400000 / 3600000);
+        var m = Math.floor(sisa % 3600000 / 60000);
+        var s = Math.floor(sisa % 60000 / 1000);
+        $("cd-d").textContent = d; $("cd-h").textContent = pad(h);
+        $("cd-m").textContent = pad(m); $("cd-s").textContent = pad(s);
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ---------- Varian dari nomor absen ---------- */
+      var varianAktif = "";
+      function getVarian() {
+        var a = parseInt($("absen").value, 10);
+        if (isNaN(a) || a < 1) return "";
+        return (a % 2 === 1) ? "A" : "B";
+      }
+      function renderSoal(v) {
+        var list = $("qList");
+        list.innerHTML = "";
+        SOAL[v].forEach(function (q, i) {
+          var item = document.createElement("div");
+          item.className = "q-item";
+          var draw = q.gambar ? '<span class="must-draw">Wajib menggambar segitiga dan memberi label sisi miringnya.</span>' : "";
+          item.innerHTML = '<div class="q-no">B' + (i + 1) + '</div>' +
+            '<div><span class="q-topic">' + q.topik + '</span><p>' + q.teks + '</p>' + draw + '</div>';
+          list.appendChild(item);
+        });
+        $("needVariant").hidden = true;
+        list.hidden = false;
+      }
+      function updateIdentitas() {
+        var a = parseInt($("absen").value, 10);
+        varianAktif = getVarian();
+        var banner = $("variantBanner");
+        if (varianAktif) {
+          banner.classList.add("show");
+          $("variantName").textContent = "Varian " + varianAktif;
+          $("variantDesc").innerHTML = "Nomor absenmu " + a + " (" + (varianAktif === "A" ? "ganjil" : "genap") + "), jadi kamu mengerjakan soal <b>Varian " + varianAktif + "</b> pada Bagian B di bawah. Pastikan varian yang kamu tulis di kertas sama dengan ini.";
+          renderSoal(varianAktif);
+        } else {
+          banner.classList.remove("show");
+          $("needVariant").hidden = false;
+          $("qList").hidden = true;
+        }
+        $("printNama").textContent = $("nama").value.trim() || "………………………";
+        $("printKelas").textContent = $("kelas").value ? $("kelas").value.replace("VIII", "VIII ") : "………";
+        $("printAbsen").textContent = isNaN(a) ? "………" : a;
+        $("printVarian").textContent = varianAktif || "………";
+      }
+      $("nama").addEventListener("input", updateIdentitas);
+      $("kelas").addEventListener("change", updateIdentitas);
+      $("absen").addEventListener("input", updateIdentitas);
+
+      /* ---------- Bagian A: pilih 2 materi ---------- */
+      var pickBoxes = document.querySelectorAll(".pick-topic");
+      function updatePick() {
+        var n = 0;
+        pickBoxes.forEach(function (cb) {
+          cb.closest(".topic-card").classList.toggle("picked", cb.checked);
+          if (cb.checked) n++;
+        });
+        var el = $("pickCount");
+        el.textContent = "Terpilih: " + n + " dari 2 materi yang wajib dipilih." + (n === 2 ? " Pilihanmu sudah pas." : "");
+        el.classList.toggle("bad", n > 2);
+        if (n > 2) el.textContent = "Terpilih: " + n + " materi — terlalu banyak. Pilih tepat 2 materi saja.";
+      }
+      pickBoxes.forEach(function (cb) { cb.addEventListener("change", updatePick); });
+
+      /* ---------- Foto: pilih, kompres, pratinjau ---------- */
+      var fotos = []; // { preview: dataURL, base64: string }
+      function kompresFoto(file, done) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          URL.revokeObjectURL(url);
+          var maks = 1600;
+          var skala = Math.min(1, maks / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.round(img.naturalWidth * skala);
+          var h = Math.round(img.naturalHeight * skala);
+          var canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+          done({ preview: dataUrl, base64: dataUrl.split(",")[1] });
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); done(null); };
+        img.src = url;
+      }
+      function renderThumbs() {
+        var box = $("thumbs");
+        box.innerHTML = "";
+        fotos.forEach(function (f, i) {
+          var d = document.createElement("div");
+          d.className = "thumb";
+          d.innerHTML = '<img alt="Foto halaman ' + (i + 1) + ' hasil pekerjaan" /><span class="tno">Foto ' + (i + 1) + '</span>';
+          d.querySelector("img").src = f.preview;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", "Hapus foto " + (i + 1));
+          btn.textContent = "×";
+          btn.addEventListener("click", function () {
+            fotos.splice(i, 1);
+            renderThumbs();
+          });
+          d.appendChild(btn);
+          box.appendChild(d);
+        });
+        $("fotoCount").textContent = fotos.length === 0
+          ? "Belum ada foto dipilih."
+          : fotos.length + " dari maksimal " + MAX_FOTO + " foto dipilih.";
+      }
+      $("fotoInput").addEventListener("change", function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        e.target.value = "";
+        if (!files.length) return;
+        var sisaSlot = MAX_FOTO - fotos.length;
+        if (sisaSlot <= 0) {
+          showMsg("info", "Kamu sudah memilih " + MAX_FOTO + " foto (batas maksimal). Hapus dulu salah satu foto bila ingin menggantinya.");
+          return;
+        }
+        var dipilih = files.slice(0, sisaSlot);
+        if (files.length > sisaSlot) {
+          showMsg("info", "Hanya " + sisaSlot + " foto yang ditambahkan karena batas maksimalnya " + MAX_FOTO + " foto.");
+        }
+        var gagal = 0, selesai = 0;
+        dipilih.forEach(function (f) {
+          kompresFoto(f, function (hasil) {
+            selesai++;
+            if (hasil) fotos.push(hasil); else gagal++;
+            if (selesai === dipilih.length) {
+              renderThumbs();
+              if (gagal > 0) showMsg("err", gagal + " foto tidak bisa dibaca. Coba pilih foto yang lain.");
+            }
+          });
+        });
+      });
+
+      /* ---------- Hitung karakter refleksi ---------- */
+      $("refleksi").addEventListener("input", function () {
+        var n = $("refleksi").value.trim().length;
+        var el = $("refleksiCount");
+        el.textContent = n + " / minimal 20 karakter" + (n >= 20 ? " — sudah cukup." : "");
+        el.classList.toggle("ok", n >= 20);
+      });
+
+      /* ---------- Pesan formulir ---------- */
+      function showMsg(kind, text) {
+        var m = $("formMsg");
+        m.className = "form-msg show " + kind;
+        m.textContent = text;
+      }
+      function hideMsg() { $("formMsg").className = "form-msg"; }
+
+      /* ---------- Validasi ---------- */
+      function setErr(inputId, errId, bad) {
+        var inp = $(inputId), err = $(errId);
+        if (inp) inp.classList.toggle("invalid", bad);
+        if (err) err.classList.toggle("show", bad);
+        return !bad;
+      }
+      function validasi() {
+        var ok = true, firstBad = null;
+        function check(inputId, errId, bad) {
+          var good = setErr(inputId, errId, bad);
+          if (!good) { ok = false; if (!firstBad) firstBad = $(errId); }
+        }
+        check("nama", "err-nama", $("nama").value.trim().length < 2);
+        check("kelas", "err-kelas", !$("kelas").value);
+        check("absen", "err-absen", !getVarian());
+        check(null, "err-foto", fotos.length < 1);
+        check("materiTersulit", "err-materi", !$("materiTersulit").value);
+        check("refleksi", "err-refleksi", $("refleksi").value.trim().length < 20);
+        check(null, "err-jujur", !$("jujur").checked);
+        if (!ok && firstBad) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+        return ok;
+      }
+      ["nama", "kelas", "absen", "materiTersulit"].forEach(function (id) {
+        $(id).addEventListener("input", function () { setErr(id, "err-" + id, false); });
+        $(id).addEventListener("change", function () { setErr(id, "err-" + id, false); });
+      });
+      $("refleksi").addEventListener("input", function () { setErr("refleksi", "err-refleksi", false); });
+      $("jujur").addEventListener("change", function () { setErr(null, "err-jujur", false); });
+
+      /* ---------- Kirim ---------- */
+      var sedangKirim = false;
+      function setKirimLoading(on) {
+        sedangKirim = on;
+        $("btnKirim").disabled = on;
+        $("btnKirimText").textContent = on ? "Sedang mengirim… tunggu sebentar" : "Kirim Tugas Remedial";
+      }
+      function tampilSukses(data) {
+        $("sumNama").textContent = data.nama;
+        $("sumKelas").textContent = data.kelas.replace("VIII", "VIII ");
+        $("sumAbsen").textContent = data.absen;
+        $("sumVarian").textContent = "Varian " + data.varian;
+        $("sumWaktu").textContent = data.waktu;
+        $("sumLate").hidden = !data.terlambat;
+        $("submitForm").style.display = "none";
+        $("successPanel").classList.add("show");
+        $("successPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      $("btnKirim").addEventListener("click", function () {
+        if (sedangKirim) return;
+        hideMsg();
+        if (!validasi()) {
+          showMsg("err", "Masih ada isian yang belum lengkap. Periksa bagian yang ditandai merah di atas, ya.");
+          return;
+        }
+        if (!CLOUD_URL) {
+          showMsg("info", "Pengiriman tugas belum dibuka oleh guru. Simpan dulu foto pekerjaanmu baik-baik — halaman ini akan siap menerima kiriman begitu guru mengaktifkannya. Bila sudah dekat tenggat dan tombol ini belum bisa dipakai, sampaikan kepada Bapak Hardiansyah di sekolah.");
+          return;
+        }
+        setKirimLoading(true);
+        var payload = {
+          action: "submit",
+          nama: $("nama").value.trim(),
+          kelas: $("kelas").value,
+          absen: parseInt($("absen").value, 10),
+          materiTersulit: $("materiTersulit").value,
+          refleksi: $("refleksi").value.trim(),
+          fotos: fotos.map(function (f) { return f.base64; })
+        };
+        fetch(CLOUD_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function (res) { return res.json(); })
+          .then(function (json) {
+            setKirimLoading(false);
+            if (json && json.ok) {
+              var ringkas = {
+                nama: payload.nama,
+                kelas: payload.kelas,
+                absen: payload.absen,
+                varian: json.varian || varianAktif,
+                terlambat: !!json.terlambat,
+                waktu: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " WIB"
+              };
+              try { localStorage.setItem("remedial_terakhir", JSON.stringify(ringkas)); } catch (e) {}
+              tampilSukses(ringkas);
+            } else {
+              showMsg("err", "Tugasmu belum terkirim: " + ((json && json.error) ? json.error : "terjadi kendala di penerima kiriman.") + " Isianmu tidak hilang — coba tekan tombol kirim sekali lagi.");
+            }
+          })
+          .catch(function () {
+            setKirimLoading(false);
+            showMsg("err", "Tugasmu belum terkirim karena jaringan bermasalah. Periksa koneksi internetmu, lalu coba tekan tombol kirim sekali lagi. Isianmu tidak hilang.");
+          });
+      });
+      $("btnKirimUlang").addEventListener("click", function () {
+        $("successPanel").classList.remove("show");
+        $("submitForm").style.display = "";
+        hideMsg();
+        tampilRingkasanTerakhir();
+        $("langkah4").scrollIntoView({ behavior: "smooth" });
+      });
+
+      /* ---------- Ringkasan kiriman terakhir ---------- */
+      function tampilRingkasanTerakhir() {
+        try {
+          var raw = localStorage.getItem("remedial_terakhir");
+          if (!raw) return;
+          var r = JSON.parse(raw);
+          var el = $("lastSent");
+          el.textContent = "Kamu sudah pernah mengirim tugas ini atas nama " + r.nama + " (" + r.kelas.replace("VIII", "VIII ") + ", absen " + r.absen + ", Varian " + r.varian + ") pada " + r.waktu + (r.terlambat ? " — tercatat terlambat" : "") + ". Mengirim lagi akan menggantikan kiriman sebelumnya.";
+          el.classList.add("show");
+        } catch (e) {}
+      }
+      tampilRingkasanTerakhir();
+      updateIdentitas();
+      updatePick();
+    </script>
+  </body>
+</html>
