@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bahan Ajar Interaktif PtLSV — Misteri Rafaksi di Timbangan Tapioka</title>
+<meta name="description" content="Bahan ajar interaktif Pertidaksamaan Linear Satu Variabel Kelas VIII: simulator timbangan pabrik tapioka, misi jembatan timbang, LKPD detektif, kuis, dan exit ticket.">
+<style>
+:root{
+  --blue:#1457c8; --blue-dark:#0d3f93; --blue-soft:#e8f0fd; --ink:#17233b; --muted:#5b6b85;
+  --line:#d7e1f2; --card:#ffffff; --bg:#f4f7fd; --ok:#137a4a; --okbg:#e6f5ec; --bad:#b3261e; --badbg:#fdecea;
+  --amber:#9a6700; --amberbg:#fff6dd; --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header.hero{background:linear-gradient(135deg,var(--blue-dark),var(--blue) 60%,#2f7fe0);color:#fff;padding:28px 18px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4.5vw,38px);line-height:1.15;letter-spacing:.2px}
+.hero .hook{font-size:clamp(15px,2.6vw,19px);font-style:italic;opacity:.96;margin:0 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:4px 10px;border-radius:999px;font-size:13px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,60,140,.06)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--blue-dark);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav.tabs a:hover{background:var(--blue-soft)}
+section{margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(20,60,140,.05)}
+.aksi-tag{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+h2{margin:8px 0 6px;font-size:clamp(20px,3.4vw,27px);color:var(--blue-dark)}
+h3{margin:16px 0 6px;font-size:18px;color:var(--blue-dark)}
+p{margin:8px 0}
+.small{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.term{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff}
+.term b{color:var(--blue-dark)}
+.formula{background:var(--blue-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--blue-dark);text-align:center;font-size:17px}
+label{font-weight:600;font-size:14px;display:block;margin:10px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+button{font-family:inherit;font-weight:700;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;padding:10px 16px;font-size:15px;cursor:pointer}
+button.ghost{background:#fff;color:var(--blue-dark)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+.feedback{margin-top:10px;padding:11px 13px;border-radius:10px;font-size:14.5px;display:none}
+.feedback.ok{display:block;background:var(--okbg);border:1px solid #bfe6cf;color:#0d5c36}
+.feedback.bad{display:block;background:var(--badbg);border:1px solid #f3c4c0;color:#7c1d18}
+.feedback.info{display:block;background:var(--amberbg);border:1px solid #ecd9a0;color:#6b4d00}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts label{font-weight:500;display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;cursor:pointer;background:#fff}
+.opts label:hover{border-color:var(--blue)}
+.opts input{margin-top:3px;accent-color:var(--blue);width:18px;height:18px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fbfdff}
+.q .no{font-weight:800;color:var(--blue)}
+.nota{background:#fffdf4;border:1.5px dashed #d9c27a;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px}
+.nota .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.bar{height:22px;background:#e3ebf9;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,#2f7fe0,var(--blue));width:40%;transition:width .25s}
+.bar.over>div{background:linear-gradient(90deg,#d64541,#b3261e)}
+.big{font-size:30px;font-weight:800;color:var(--blue-dark)}
+.progresswrap{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
+.checklist label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:7px 0;cursor:pointer}
+.checklist input{width:18px;height:18px;accent-color:var(--blue);margin-top:2px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff;margin:10px 0}
+summary{font-weight:700;color:var(--blue-dark);cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--blue-soft);color:var(--blue-dark)}
+.sign{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--blue-dark);border-radius:14px;padding:14px}
+.sign .plate{background:var(--blue-dark);color:#fff;border-radius:10px;padding:10px 14px;text-align:center;font-weight:800;line-height:1.2}
+.timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer .clock{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:800;color:var(--blue-dark);min-width:96px;text-align:center}
+.flash{animation:flash 1s ease 3}
+@keyframes flash{50%{background:var(--amberbg)}}
+footer{color:var(--muted);font-size:13.5px;padding:24px 0 40px}
+.kbd{background:var(--blue-soft);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--blue-dark)}
+svg text{font-family:inherit}
+@media print{
+  nav.tabs,.noprint,button{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;border:none;padding:8px}
+  section{margin:8px 0}
+  header.hero{background:#fff;color:#000;padding:8px}
+  .badge{border-color:#999;color:#000}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Misteri Rafaksi di Timbangan Tapioka untuk Mengenal PtLSV</h1>
+    <p class="hook">Berapa karung singkong boleh naik sebelum jembatan timbang berkata berhenti? Batas 8.000 kg mengubah tebakan murid menjadi pertidaksamaan.</p>
+    <div class="badges">
+      <span class="badge">Matematika Kelas VIII · Fase D</span>
+      <span class="badge">Pertidaksamaan Linear Satu Variabel</span>
+      <span class="badge">1 pertemuan · 2 × 40 menit</span>
+      <span class="badge">SMP Negeri 1 Terusan Nunyai</span>
+      <span class="badge">Hardiansyah, S.Pd.</span>
+    </div>
+    <div class="progresswrap" style="color:var(--ink)">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Kemajuan belajarku</b><span id="progText" class="small">0 dari 5 tahap selesai</span></div>
+      <div class="bar" style="margin-top:8px"><div id="progBar" style="width:0%"></div></div>
+      <p class="small" style="margin:8px 0 0">Selesaikan Asesmen Awal, Simulator &amp; Misi, LKPD Detektif, Kuis, lalu Exit Ticket. Di akhir, unduh hasilmu dan serahkan kepada guru.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#mulai">Mulai</a><a href="#aksi1">Aksi 1 · Rancangan</a><a href="#aksi2">Aksi 2 · Asesmen Awal</a>
+  <a href="#aksi3">Aksi 3 · Simulator &amp; Misi</a><a href="#aksi4">Aksi 4 · LKPD Detektif</a>
+  <a href="#aksi5">Aksi 5 · Kuis &amp; Exit</a><a href="#guru">Untuk Guru</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="mulai"><div class="card">
+  <span class="aksi-tag">MULAI DI SINI</span>
+  <h2>Siapa yang sedang menyelidiki?</h2>
+  <p>Isi identitasmu agar hasil penyelidikan tercatat dengan benar. Belajarlah berkelompok empat murid dengan peran <b>pemodel, penghitung, pemeriksa,</b> dan <b>penyaji</b>. Setiap murid menuliskan dugaannya sendiri sebelum berdiskusi.</p>
+  <div class="grid g2">
+    <div><label for="nama">Nama murid</label><input type="text" id="nama" placeholder="Tulis nama lengkap"></div>
+    <div><label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option><option>VIII A</option><option>VIII B</option><option>VIII C</option></select></div>
+    <div><label for="kelompok">Kelompok</label><input type="text" id="kelompok" placeholder="Contoh: Kelompok 3"></div>
+    <div><label for="peran">Peranku</label><select id="peran"><option value="">Pilih peran</option><option>Pemodel</option><option>Penghitung</option><option>Pemeriksa</option><option>Penyaji</option></select></div>
+  </div>
+  <h3>Tujuan pembelajaran</h3>
+  <p>Setelah penyelidikan ini, kamu dapat memodelkan batas maksimal dan minimal ke dalam pertidaksamaan linear satu variabel, menyelesaikan PtLSV termasuk aturan tanda berbalik saat dikali atau dibagi bilangan negatif, menyatakan himpunan penyelesaian pada garis bilangan, dan menafsirkan hasilnya dalam konteks karung yang utuh.</p>
+  <h3>Pengatur waktu fase (untuk guru)</h3>
+  <div class="timer noprint">
+    <span class="clock" id="clock">80:00</span>
+    <button type="button" class="ghost" onclick="setTimer(10)">10′ Pembuka</button>
+    <button type="button" class="ghost" onclick="setTimer(20)">20′ Simulator</button>
+    <button type="button" class="ghost" onclick="setTimer(35)">35′ Detektif</button>
+    <button type="button" class="ghost" onclick="setTimer(15)">15′ Penutup</button>
+    <button type="button" id="timerBtn" onclick="toggleTimer()">Mulai</button>
+    <button type="button" class="ghost" onclick="resetTimer()">Ulang</button>
+  </div>
+  <p class="small">Fase Pembelajaran Mendalam: <b>Memahami</b> (Aksi 1–2) · <b>Mengaplikasi</b> (Aksi 3–4) · <b>Merefleksi</b> (Aksi 5).</p>
+</div></section>
+
+<section id="aksi1"><div class="card">
+  <span class="aksi-tag">AKSI 1 · MERANCANG</span>
+  <h2>Kenali dulu timbangannya</h2>
+  <p><b>Rafaksi dekat dengan murid, matematikanya belum terlihat.</b> Di Terusan Nunyai, singkong adalah penghidupan dan rafaksi menentukan uang petani. Petani menerima <b>netto</b> setelah bruto dikurangi tara dan rafaksi, potongan karena kotoran dan kadar air.</p>
+  <div class="grid g4">
+    <div class="term"><b>Bruto</b><p>Berat kotor: singkong beserta tanah, akar, dan kotoran yang menempel.</p></div>
+    <div class="term"><b>Tara</b><p>Berat wadah saja, misalnya karung atau truk kosong. Tara dikurangkan agar yang dihitung murni muatannya.</p></div>
+    <div class="term"><b>Rafaksi</b><p>Potongan berat dalam persen karena kotoran dan kadar air. Singkong yang kotor atau basah mendapat rafaksi lebih besar.</p></div>
+    <div class="term"><b>Netto</b><p>Berat bersih yang benar-benar dibayar pabrik. Uang petani = netto × harga per kg.</p></div>
+  </div>
+  <p class="formula">Netto = Bruto − Tara − (Rafaksi% × Bruto)</p>
+  <h3>Coba hitung netto</h3>
+  <div class="grid g4">
+    <div><label for="cBruto">Bruto (kg)</label><input type="number" id="cBruto" value="2000"></div>
+    <div><label for="cTara">Tara (kg)</label><input type="number" id="cTara" value="40"></div>
+    <div><label for="cRaf">Rafaksi (%)</label><input type="number" id="cRaf" value="10"></div>
+    <div><label>&nbsp;</label><button type="button" onclick="hitungNetto()">Hitung netto</button></div>
+  </div>
+  <div class="feedback" id="nettoFb"></div>
+  <details><summary>Data harga singkong di sekitar kita</summary>
+    <p>Awal Desember 2026, nota pabrik di Lampung Tengah berkisar <b>Rp3.530–3.700 per kg</b> dengan rafaksi <b>15–22%</b>, sedangkan harga bersih yang diterima petani lebih rendah setelah potongan. Harga nota dan harga bersih tidak sama karena rafaksi. Saat penyelidikan, sesuaikan harga pada simulator dengan nota pengepul setempat pada hari itu. <span class="small">[Data awal dari pemberitaan harga singkong Lampung Tengah, Desember 2026 — verifikasi ke pengepul setempat.]</span></p>
+  </details>
+  <h3>Peran kelompokku</h3>
+  <div class="checklist">
+    <label><input type="checkbox" class="rolechk"> <span><b>Pemodel</b> menuliskan model matematikanya, misalnya 3.200 + 50x ≤ 8.000.</span></label>
+    <label><input type="checkbox" class="rolechk"> <span><b>Penghitung</b> menyelesaikan pertidaksamaan langkah demi langkah.</span></label>
+    <label><input type="checkbox" class="rolechk"> <span><b>Pemeriksa</b> menguji dua nilai: satu yang memenuhi dan satu yang tidak memenuhi.</span></label>
+    <label><input type="checkbox" class="rolechk"> <span><b>Penyaji</b> menyiapkan alasan kelompok, termasuk mengapa karung ke-97 ditolak.</span></label>
+  </div>
+</div></section>
+
+<section id="aksi2"><div class="card">
+  <span class="aksi-tag">AKSI 2 · MEMBUKA &amp; ASESMEN AWAL · 10 MENIT</span>
+  <h2>Mengapa batas ditulis ≤, bukan =?</h2>
+  <div class="sign">
+    <div class="plate">BATAS<br>MUATAN<br><span style="font-size:22px">8.000 kg</span></div>
+    <div><p style="margin:0"><b>Jembatan timbang membatasi berat total kendaraan paling banyak 8.000 kg.</b> Truk kosong berbobot 3.200 kg dan setiap karung singkong berisi 50 kg. Tanda <span class="kbd">≤</span> berarti “paling banyak”: boleh sama dengan batas, tidak boleh lebih. Di sinilah pertidaksamaan lahir dari kehidupan nyata.</p></div>
+  </div>
+
+  <h3>Asesmen awal (kerjakan sendiri)</h3>
+  <div class="q"><p><span class="no">Soal 1.</span> Selesaikan 3x + 4 = 16. Nilai x adalah …</p>
+    <input type="number" id="awal1" placeholder="Tulis nilai x">
+  </div>
+  <div class="q"><p><span class="no">Soal 2.</span> Benar atau salah: 7 &gt; 5.</p>
+    <div class="opts">
+      <label><input type="radio" name="awal2" value="benar"> Benar</label>
+      <label><input type="radio" name="awal2" value="salah"> Salah</label>
+    </div>
+  </div>
+  <div class="q"><p><span class="no">Soal 3.</span> Jika 2 &lt; 4 dikali −1, tanda yang benar adalah −2 … −4.</p>
+    <div class="opts">
+      <label><input type="radio" name="awal3" value=">"> &gt; &nbsp;(−2 &gt; −4)</label>
+      <label><input type="radio" name="awal3" value="<"> &lt; &nbsp;(−2 &lt; −4)</label>
+      <label><input type="radio" name="awal3" value="="> = &nbsp;(−2 = −4)</label>
+    </div>
+  </div>
+  <button type="button" onclick="periksaAwal()">Periksa asesmen awal</button>
+  <div class="feedback" id="awalFb"></div>
+  <div id="kartuTanda" style="display:none">
+    <h3>Kartu aturan tanda (untukmu)</h3>
+    <p>Perhatikan contoh numerik ini: <b>2 &lt; 4</b>. Kalikan kedua ruas dengan −1, hasilnya <b>−2 &gt; −4</b>. Tandanya berbalik! Aturannya: <b>saat kedua ruas pertidaksamaan dikali atau dibagi bilangan negatif, tanda ketidaksamaan berbalik arah</b> (&lt; menjadi &gt;, ≤ menjadi ≥, dan sebaliknya). Pelajari kartu ini, lalu lanjutkan penyelidikan bersama kelompokmu.</p>
+  </div>
+
+  <h3>Penjelajah garis bilangan</h3>
+  <p>Ubah koefisien dan tanda, lalu lihat himpunan penyelesaiannya. Ingat: <b>bulatan penuh</b> berarti nilai ujung ikut termasuk (≤ atau ≥), <b>bulatan kosong</b> berarti tidak termasuk (&lt; atau &gt;). Jika koefisien x negatif, tanda berbalik saat kedua ruas dibagi koefisien itu.</p>
+  <div class="grid g4">
+    <div><label for="exA">Koefisien a (pengali x)</label><input type="number" id="exA" value="-3"></div>
+    <div><label for="exB">Konstanta b</label><input type="number" id="exB" value="0"></div>
+    <div><label for="exOp">Tanda</label><select id="exOp"><option value="<">&lt;</option><option value="<=">≤</option><option value=">">&gt;</option><option value=">=" selected>≥</option></select></div>
+    <div><label for="exC">Nilai c (ruas kanan)</label><input type="number" id="exC" value="12"></div>
+  </div>
+  <button type="button" style="margin-top:10px" onclick="jelajahi()">Gambar himpunan penyelesaian</button>
+  <div class="feedback" id="exFb"></div>
+  <div id="exSvg" style="margin-top:10px"></div>
+  <p class="small">Contoh awal di atas adalah −3x ≥ 12. Perhatikan arah tandanya setelah dibagi −3.</p>
+</div></section>
+
+<section id="aksi3"><div class="card">
+  <span class="aksi-tag">AKSI 3 · MENGUJI TEBAKAN · 20 MENIT</span>
+  <h2>Simulator timbangan pabrik</h2>
+  <p>Geser pengatur, lalu amati nota timbangannya. Coba naikkan rafaksi — apa yang terjadi pada uang petani?</p>
+  <div class="grid g2">
+    <div>
+      <label>Jumlah karung: <b id="simKarungVal">40 karung</b> (× 50 kg)</label>
+      <input type="range" id="simKarung" min="0" max="120" value="40" oninput="updateSim()">
+      <label>Rafaksi: <b id="simRafVal">18%</b></label>
+      <input type="range" id="simRaf" min="0" max="40" value="18" oninput="updateSim()">
+      <label>Tara per karung: <b id="simTaraVal">1 kg</b></label>
+      <input type="range" id="simTara" min="0" max="3" step="0.5" value="1" oninput="updateSim()">
+      <label>Harga singkong per kg (Rp)</label>
+      <input type="number" id="simHarga" value="3600" oninput="updateSim()">
+      <p class="small">Harga awal mengikuti kisaran nota Lampung Tengah awal Desember 2026. Sesuaikan dengan nota pengepul setempat.</p>
+    </div>
+    <div class="nota" id="nota">
+      <div class="row"><span>Berat bruto</span><b id="nBruto">–</b></div>
+      <div class="row"><span>Potongan rafaksi</span><b id="nRaf">–</b></div>
+      <div class="row"><span>Tara karung</span><b id="nTara">–</b></div>
+      <div class="row"><span>Berat netto</span><b id="nNetto">–</b></div>
+      <div class="row" style="border-top:1px dashed #d9c27a;margin-top:6px;padding-top:8px"><span>Uang diterima petani</span><b id="nUang">–</b></div>
+    </div>
+  </div>
+
+  <h3>Misi jembatan timbang: jangan kelebihan muatan!</h3>
+  <p>Truk kosong <b>3.200 kg</b>. Setiap karung <b>50 kg</b>. Batas jembatan <b>8.000 kg</b>. Tambahkan karung dan temukan batas amannya. Misalkan x = banyak karung.</p>
+  <p class="formula">3.200 + 50x ≤ 8.000</p>
+  <div style="text-align:center;margin:12px 0">
+    <button type="button" class="ghost" onclick="ubahKarung(-10)">−10</button>
+    <button type="button" class="ghost" onclick="ubahKarung(-1)">−1</button>
+    <span class="big" id="misiKarung" style="margin:0 14px">0 karung</span>
+    <button type="button" class="ghost" onclick="ubahKarung(1)">+1</button>
+    <button type="button" class="ghost" onclick="ubahKarung(10)">+10</button>
+    <button type="button" onclick="isiMaksimal()">Isi maksimal aman</button>
+    <button type="button" class="ghost" onclick="setKarung(0)">Kosongkan</button>
+  </div>
+  <div class="bar" id="misiBarWrap"><div id="misiBar"></div></div>
+  <p style="text-align:center"><b id="misiTotal">Total 3.200 kg</b> <span class="small">dari batas 8.000 kg</span></p>
+  <div class="feedback" id="misiFb"></div>
+  <details><summary>Lihat penyelesaian modelnya</summary>
+    <p>3.200 + 50x ≤ 8.000<br>50x ≤ 8.000 − 3.200<br>50x ≤ 4.800<br><b>x ≤ 96</b></p>
+    <p>Tanda ≤ berarti “paling banyak”. Truk boleh memuat paling banyak <b>96 karung</b>. Karung ke-97 membuat total 3.200 + 50×97 = <b>8.050 kg</b>, melebihi batas. Buktikan dengan tombol +1 setelah mencapai 96 karung.</p>
+  </details>
+  <h3>Uji dua nilai (tugas pemeriksa)</h3>
+  <p>Masukkan satu nilai x. Apakah nilai itu memenuhi 3.200 + 50x ≤ 8.000?</p>
+  <div class="grid g2">
+    <div><label for="ujiX">Nilai x (banyak karung)</label><input type="number" id="ujiX" placeholder="Contoh: 97"></div>
+    <div><label>&nbsp;</label><button type="button" onclick="ujiNilai()">Uji nilai ini</button></div>
+  </div>
+  <div class="feedback" id="ujiFb"></div>
+  <p class="small">Pemeriksa wajib menguji satu nilai yang memenuhi dan satu nilai yang tidak memenuhi sebelum kelompok menyatakan selesai.</p>
+</div></section>
+
+<section id="aksi4"><div class="card">
+  <span class="aksi-tag">AKSI 4 · MISI DETEKTIF · 35 MENIT</span>
+  <h2>LKPD Misi Detektif Timbangan</h2>
+  <p>Empat kasus dari pos timbang. Kerjakan di kertas plano kelompokmu, lalu periksa jawabanmu di sini. Pemodel menuliskan modelnya, penghitung menyelesaikan, pemeriksa menguji, penyaji menyiapkan alasan.</p>
+  <p><b>Skor misimu: <span id="lkpdScore">0</span>/4 selesai</b></p>
+
+  <div class="q"><p><span class="no">Kasus 1 · Potongan Misterius.</span> Bu Sari menjual singkong dengan bruto 2.500 kg. Pabrik menetapkan rafaksi 10%. Berapa kg potongan rafaksi yang dikenakan?</p>
+    <input type="number" id="lk1" placeholder="Jawaban (kg)">
+    <div style="margin-top:8px"><button type="button" class="ghost" onclick="petunjuk('p1')">Petunjuk</button> <button type="button" onclick="periksaLKPD(1)">Periksa</button></div>
+    <div class="feedback" id="p1"></div><div class="feedback" id="lkFb1"></div>
+  </div>
+  <div class="q"><p><span class="no">Kasus 2 · Nota yang Hilang.</span> Sebuah nota hanya terbaca: bruto 1.800 kg, tara karung 18 kg, rafaksi 14%. Berapa berat netto yang seharusnya tertulis di nota itu?</p>
+    <input type="number" id="lk2" placeholder="Jawaban (kg)">
+    <div style="margin-top:8px"><button type="button" class="ghost" onclick="petunjuk('p2')">Petunjuk</button> <button type="button" onclick="periksaLKPD(2)">Periksa</button></div>
+    <div class="feedback" id="p2"></div><div class="feedback" id="lkFb2"></div>
+  </div>
+  <div class="q"><p><span class="no">Kasus 3 · Rambu Jembatan.</span> Truk kosong 2.800 kg. Batas muatan jembatan 6.000 kg. Tiap karung 50 kg. Paling banyak berapa karung yang boleh dimuat? Modelkan: 2.800 + 50x ≤ 6.000.</p>
+    <input type="number" id="lk3" placeholder="Jawaban (karung)">
+    <div style="margin-top:8px"><button type="button" class="ghost" onclick="petunjuk('p3')">Petunjuk</button> <button type="button" onclick="periksaLKPD(3)">Periksa</button></div>
+    <div class="feedback" id="p3"></div><div class="feedback" id="lkFb3"></div>
+  </div>
+  <div class="q"><p><span class="no">Kasus 4 · Uang Pak Darto.</span> Pak Darto: bruto 2.000 kg, tara 40 kg, rafaksi 10%, harga Rp1.200/kg. Berapa rupiah uang yang diterima Pak Darto?</p>
+    <input type="text" id="lk4" placeholder="Jawaban (Rp, boleh memakai titik)">
+    <div style="margin-top:8px"><button type="button" class="ghost" onclick="petunjuk('p4')">Petunjuk</button> <button type="button" onclick="periksaLKPD(4)">Periksa</button></div>
+    <div class="feedback" id="p4"></div><div class="feedback" id="lkFb4"></div>
+  </div>
+
+  <h3>Latihan garis bilangan</h3>
+  <p>Selesaikan setiap pertidaksamaan, lalu pilih himpunan penyelesaian, jenis bulatan, dan arah arsirnya.</p>
+  <div id="gbLatihan"></div>
+  <button type="button" onclick="periksaGB()">Periksa latihan garis bilangan</button>
+  <div class="feedback" id="gbFb"></div>
+
+  <h3>Penguatan untuk kelompok yang selesai lebih dulu</h3>
+  <div class="q"><p><span class="no">Penguatan.</span> Selesaikan −4x + 8 ≤ 28, gambar garis bilangannya di kertas plano, dan uji dua nilai. Tuliskan himpunan penyelesaiannya di sini.</p>
+    <div class="opts">
+      <label><input type="radio" name="peng" value="a"> x ≥ −5</label>
+      <label><input type="radio" name="peng" value="b"> x ≤ −5</label>
+      <label><input type="radio" name="peng" value="c"> x ≥ 5</label>
+      <label><input type="radio" name="peng" value="d"> x ≤ 5</label>
+    </div>
+    <div style="margin-top:8px"><button type="button" onclick="periksaPenguatan()">Periksa penguatan</button></div>
+    <div class="feedback" id="pengFb"></div>
+  </div>
+  <button type="button" class="ghost noprint" onclick="window.print()">Cetak LKPD ini</button>
+</div></section>
+
+<section id="aksi5"><div class="card">
+  <span class="aksi-tag">AKSI 5 · KUIS, PRESENTASI &amp; REFLEKSI · 15 MENIT</span>
+  <h2>Kuis Pos Timbang</h2>
+  <p>Delapan soal tentang rafaksi dan PtLSV. Jawab, baca pembahasannya, dan kumpulkan skor kelompokmu. Setelah kuis, dua kelompok mempresentasikan alasannya.</p>
+  <p><b>Skor kuis: <span id="kuisScore">0</span>/8</b></p>
+  <div id="kuisBox"></div>
+
+  <h3>Exit ticket (kerjakan sendiri, jujur)</h3>
+  <p>Selesaikan <b>−2x &gt; 10</b> dan tentukan garis bilangannya.</p>
+  <label>Himpunan penyelesaian</label>
+  <div class="opts">
+    <label><input type="radio" name="exSol" value="x<-5"> x &lt; −5</label>
+    <label><input type="radio" name="exSol" value="x>-5"> x &gt; −5</label>
+    <label><input type="radio" name="exSol" value="x<5"> x &lt; 5</label>
+    <label><input type="radio" name="exSol" value="x<=-5"> x ≤ −5</label>
+  </div>
+  <label>Bulatan pada nilai ujung</label>
+  <div class="opts">
+    <label><input type="radio" name="exBul" value="kosong"> Bulatan kosong (nilai ujung tidak termasuk)</label>
+    <label><input type="radio" name="exBul" value="penuh"> Bulatan penuh (nilai ujung termasuk)</label>
+  </div>
+  <label>Arah arsir garis bilangan</label>
+  <div class="opts">
+    <label><input type="radio" name="exArah" value="kiri"> Ke kiri (nilai yang lebih kecil)</label>
+    <label><input type="radio" name="exArah" value="kanan"> Ke kanan (nilai yang lebih besar)</label>
+  </div>
+  <div style="margin-top:10px"><button type="button" onclick="periksaExit()">Periksa exit ticket</button></div>
+  <div class="feedback" id="exitFb"></div>
+  <div id="exitSvg" style="margin-top:10px"></div>
+
+  <h3>Refleksi belajarku</h3>
+  <label for="ref1">1. Mengapa tanda ketidaksamaan berbalik saat dikali atau dibagi bilangan negatif?</label>
+  <textarea id="ref1" placeholder="Tulis dengan bahasamu sendiri"></textarea>
+  <label for="ref2">2. Kesalahan apa yang hampir kamu lakukan pada garis bilangan?</label>
+  <textarea id="ref2" placeholder="Contoh: hampir memakai bulatan penuh"></textarea>
+  <label for="ref3">3. Bagaimana sikapmu terhadap aturan batas muatan setelah mempelajari materi ini?</label>
+  <textarea id="ref3"></textarea>
+  <label for="ref4">4. Tindakan nyata apa yang dapat kamu lakukan secara gotong royong untuk mengingatkan pentingnya mematuhi aturan keselamatan?</label>
+  <textarea id="ref4"></textarea>
+
+  <h3>Simpulan penyelidikan</h3>
+  <p>Penyelesaian PtLSV adalah <b>himpunan nilai yang memenuhi</b>, bukan satu jawaban tunggal. Tanda berbalik saat kedua ruas dikali atau dibagi bilangan negatif. Bulatan penuh berarti nilai ujung termasuk, bulatan kosong berarti tidak. Dalam konteks karung, x ≤ 96 ditafsirkan sebagai paling banyak 96 karung utuh — dan karung ke-97 ditolak dengan bukti angka.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" class="noprint">
+    <button type="button" onclick="unduhHasil()">Unduh hasil belajarku (.txt)</button>
+    <button type="button" class="ghost" onclick="window.print()">Cetak halaman ini</button>
+  </div>
+  <p class="small">Berkas hasil berisi identitas, skor asesmen awal, LKPD, kuis, exit ticket, dan refleksimu. Serahkan berkas itu kepada guru.</p>
+</div></section>
+
+<section id="guru"><div class="card">
+  <span class="aksi-tag">UNTUK GURU</span>
+  <h2>Kunci, pedoman, dan kaitan dengan cerita praktik</h2>
+  <p>Bahan ajar ini mengikuti urutan Aksi pada Cerita Praktik “Misteri Rafaksi di Timbangan Tapioka untuk Mengenal PtLSV”: merancang dan menetapkan peran, membuka dengan rambu dan asesmen awal, menguji tebakan di simulator, menyelesaikan Misi Detektif, lalu menutup dengan kuis, presentasi, dan refleksi.</p>
+  <table>
+    <tr><th>Tahap</th><th>Menit</th><th>Bukti untuk Refleksi cerita</th></tr>
+    <tr><td>Asesmen awal 3 soal</td><td>10′</td><td>% murid siap (skor ≥2) pada Excel rekap</td></tr>
+    <tr><td>Simulator &amp; misi jembatan</td><td>20′</td><td>Foto Aksi 1; alasan penolakan karung ke-97</td></tr>
+    <tr><td>LKPD Detektif 4 kasus + garis bilangan</td><td>35′</td><td>% menyelesaikan 4 kasus; Foto Aksi 2 (kertas plano)</td></tr>
+    <tr><td>Kuis 8 soal, presentasi, exit ticket, refleksi</td><td>15′</td><td>Rata-rata kuis; % tanda berbalik; % bulatan tepat; Foto Hasil dan Dampak 1</td></tr>
+  </table>
+  <details><summary>Kunci jawaban lengkap</summary>
+    <p><b>Asesmen awal:</b> 1) x = 4. 2) Benar. 3) &gt; (−2 &gt; −4). Siap = skor ≥2 dengan cara benar.</p>
+    <p><b>Penjelajah garis bilangan:</b> ax + b (tanda) c → x (tanda) (c − b)/a; tanda berbalik bila a &lt; 0. Contoh −3x ≥ 12 → x ≤ −4, bulatan penuh, arsir kiri.</p>
+    <p><b>Misi jembatan:</b> 3.200 + 50x ≤ 8.000 → x ≤ 96 karung. Karung ke-97: 8.050 kg, melebihi batas.</p>
+    <p><b>LKPD Detektif:</b> Kasus 1 = 250 kg. Kasus 2 = 1.530 kg. Kasus 3 = 64 karung. Kasus 4 = Rp2.112.000.</p>
+    <p><b>Latihan garis bilangan:</b> x + 4 &gt; 9 → x &gt; 5, bulatan kosong, arsir kanan. 2x ≤ 10 → x ≤ 5, bulatan penuh, arsir kiri. −3x &gt; 12 → x &lt; −4, bulatan kosong, arsir kiri.</p>
+    <p><b>Penguatan:</b> −4x + 8 ≤ 28 → −4x ≤ 20 → x ≥ −5, bulatan penuh, arsir kanan.</p>
+    <p><b>Kuis Pos Timbang:</b> 1) 360 kg. 2) 1.320 kg. 3) 3.200 + 50x ≤ 8.000. 4) x ≤ 96. 5) x &gt; 4. 6) Bulatan penuh, arsir kiri. 7) x ≤ −4. 8) 1.500 kg.</p>
+    <p><b>Exit ticket:</b> −2x &gt; 10 → x &lt; −5, bulatan kosong, arsir kiri. Nilai tanda dan bulatan secara terpisah pada Excel rekap.</p>
+  </details>
+  <details><summary>Pedoman penskoran dan tindak lanjut</summary>
+    <p>Asesmen awal: skor 0–3; siap bila ≥2. Murid siap menerima penguatan berkoefisien negatif dan peran pemeriksa; murid belum siap menerima kartu aturan tanda, contoh terbimbing, dan kelompok heterogen.</p>
+    <p>LKPD: 1 poin per kasus benar. Kuis: 1 poin per soal benar (maks. 8). Exit ticket: catat tiga hal terpisah — penyelesaian benar penuh, tanda berbalik benar, bulatan tepat — agar miskonsepsi terbaca pada Refleksi.</p>
+    <p>Miskonsepsi yang dipantau: tidak membalik tanda saat dibagi bilangan negatif; menganggap himpunan penyelesaian satu nilai; tertukar bulatan kosong dan penuh; menafsirkan x ≤ 96 tanpa memperhatikan karung utuh.</p>
+  </details>
+  <details><summary>Alternatif luring dan sarana</summary>
+    <p>Proyektor/layar untuk simulator dan misi; kartu muatan karung 50 kg; pita garis bilangan di papan; kertas plano dan spidol; kalkulator; uang mainan bila tersedia. Tanpa sinyal, simulator digantikan peragaan kartu karung dan LKPD dicetak dari halaman ini. Seluruh perhitungan berjalan di perangkat setelah halaman terbuka; berkas ini satu berkas HTML tanpa permintaan ke internet.</p>
+  </details>
+  <p class="small">Bu Sari dan Pak Darto adalah tokoh fiktif. Foto murid untuk dokumentasi cerita praktik memerlukan surat izin sesuai Panduan RGTK 2026.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">Bahan Ajar Interaktif PtLSV — Misteri Rafaksi di Timbangan Tapioka · Matematika Kelas VIII · SMP Negeri 1 Terusan Nunyai · Hardiansyah, S.Pd. · Selaras Cerita Praktik RGTK dan RPP PtLSV Pertemuan 4 (Inkuiri, Pembelajaran Mendalam).</div></footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("id-ID");
+const state = { awal:null, lkpd:[false,false,false,false], gb:[false,false,false], peng:false,
+  kuis:Array(8).fill(null), exit:{penuh:false,tanda:false,bulatan:false,done:false}, misiUji:0 };
+
+/* ---------- Timer ---------- */
+let timerSec = 80*60, timerInt = null;
+function drawClock(){ const m=String(Math.floor(timerSec/60)).padStart(2,"0"), s=String(timerSec%60).padStart(2,"0"); $("clock").textContent=m+":"+s; }
+function setTimer(min){ timerSec=min*60; drawClock(); }
+function toggleTimer(){
+  if(timerInt){ clearInterval(timerInt); timerInt=null; $("timerBtn").textContent="Mulai"; return; }
+  $("timerBtn").textContent="Jeda";
+  timerInt=setInterval(()=>{ if(timerSec>0){ timerSec--; drawClock(); if(timerSec===0){ clearInterval(timerInt); timerInt=null; $("timerBtn").textContent="Mulai"; $("clock").classList.add("flash"); } } },1000);
+}
+function resetTimer(){ if(timerInt){clearInterval(timerInt);timerInt=null;} timerSec=80*60; $("timerBtn").textContent="Mulai"; drawClock(); }
+
+/* ---------- Netto mini ---------- */
+function hitungNetto(){
+  const b=parseFloat($("cBruto").value)||0, t=parseFloat($("cTara").value)||0, r=parseFloat($("cRaf").value)||0;
+  const pot=b*r/100, netto=b-t-pot;
+  const fb=$("nettoFb"); fb.className="feedback ok";
+  fb.innerHTML="Potongan rafaksi = "+fmt(pot)+" kg. Netto = "+fmt(b)+" − "+fmt(t)+" − "+fmt(pot)+" = <b>"+fmt(netto)+" kg</b>.";
+}
+
+/* ---------- Asesmen awal ---------- */
+function periksaAwal(){
+  let skor=0; const notes=[];
+  const a1=parseFloat($("awal1").value);
+  if(a1===4){ skor++; notes.push("Soal 1 benar (x = 4)."); } else notes.push("Soal 1 belum tepat. 3x + 4 = 16 → 3x = 12 → x = 4.");
+  const a2=document.querySelector('input[name="awal2"]:checked');
+  if(a2 && a2.value==="benar"){ skor++; notes.push("Soal 2 benar (7 > 5)."); } else notes.push("Soal 2 belum tepat. 7 > 5 adalah pernyataan benar.");
+  const a3=document.querySelector('input[name="awal3"]:checked');
+  if(a3 && a3.value===">"){ skor++; notes.push("Soal 3 benar (−2 > −4, tanda berbalik)."); } else notes.push("Soal 3 belum tepat. −2 > −4 karena tanda berbalik saat dikali −1.");
+  state.awal=skor;
+  const fb=$("awalFb"); fb.className="feedback "+(skor>=2?"ok":"info");
+  fb.innerHTML="<b>Skor asesmen awalmu: "+skor+" dari 3.</b><br>"+notes.join("<br>")+
+    (skor>=2 ? "<br><b>Kamu siap.</b> Ambil peran pemeriksa di kelompokmu dan kerjakan penguatan berkoefisien negatif pada Aksi 4."
+             : "<br><b>Kamu belum siap — tidak apa-apa.</b> Pelajari kartu aturan tanda di bawah ini, lalu lanjutkan bersama kelompokmu.");
+  $("kartuTanda").style.display = skor>=2 ? "none" : "block";
+  updateProgress();
+}
+
+/* ---------- Garis bilangan ---------- */
+function solveIneq(a,b,op,c){
+  if(a===0) return null;
+  const bound=(c-b)/a;
+  const flip={ "<":">", "<=":">=", ">":"<", ">=":"<=" };
+  const op2 = a<0 ? flip[op] : op;
+  return { bound, op:op2, inclusive:(op2==="<="||op2===">="), left:(op2==="<"||op2==="<=") };
+}
+function opText(op){ return {"<":"<","<=":"≤",">":">",">=":"≥"}[op]; }
+function numText(n){ return Number.isInteger(n)? String(n) : String(Math.round(n*100)/100).replace(".",","); }
+function drawNumberLine(elId, sol){
+  const el=$(elId); if(!sol){ el.innerHTML=""; return; }
+  const W=680,H=110,mid=55,lo=-10,hi=10;
+  const X=v=> 40 + (v-lo)/(hi-lo)*(W-80);
+  const bx=X(Math.max(lo,Math.min(hi,sol.bound)));
+  let ticks="";
+  for(let v=lo;v<=hi;v++){ ticks+='<line x1="'+X(v)+'" y1="'+(mid-6)+'" x2="'+X(v)+'" y2="'+(mid+6)+'" stroke="#8fa8cc" stroke-width="1.5"/><text x="'+X(v)+'" y="'+(mid+24)+'" text-anchor="middle" font-size="12" fill="#5b6b85">'+v+'</text>'; }
+  const shade = sol.left
+    ? '<line x1="40" y1="'+mid+'" x2="'+bx+'" y2="'+mid+'" stroke="#1457c8" stroke-width="7" stroke-linecap="round"/><path d="M40 '+mid+' l12 -7 v14 z" fill="#1457c8"/>'
+    : '<line x1="'+bx+'" y1="'+mid+'" x2="'+(W-40)+'" y2="'+mid+'" stroke="#1457c8" stroke-width="7" stroke-linecap="round"/><path d="M'+(W-40)+' '+mid+' l-12 -7 v14 z" fill="#1457c8"/>';
+  const circle = sol.inclusive
+    ? '<circle cx="'+bx+'" cy="'+mid+'" r="8" fill="#1457c8" stroke="#0d3f93" stroke-width="2"/>'
+    : '<circle cx="'+bx+'" cy="'+mid+'" r="8" fill="#ffffff" stroke="#1457c8" stroke-width="3"/>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Garis bilangan himpunan penyelesaian">'
+    +'<line x1="30" y1="'+mid+'" x2="'+(W-30)+'" y2="'+mid+'" stroke="#5b6b85" stroke-width="2"/>'
+    + ticks + shade + circle
+    +'<text x="'+bx+'" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="#0d3f93">x '+opText(sol.op)+' '+numText(sol.bound)+'</text></svg>';
+}
+function jelajahi(){
+  const a=parseFloat($("exA").value), b=parseFloat($("exB").value)||0, op=$("exOp").value, c=parseFloat($("exC").value);
+  const fb=$("exFb");
+  if(!a){ fb.className="feedback bad"; fb.textContent="Koefisien a tidak boleh 0 untuk pertidaksamaan linear satu variabel."; return; }
+  const sol=solveIneq(a,b,op,c);
+  fb.className="feedback ok";
+  fb.innerHTML="Penyelesaian: <b>x "+opText(sol.op)+" "+numText(sol.bound)+"</b> — bulatan "+(sol.inclusive?"penuh (nilai ujung termasuk)":"kosong (nilai ujung tidak termasuk)")+", arsir ke "+(sol.left?"kiri":"kanan")+"."+(a<0?" Tanda berbalik karena dibagi bilangan negatif.":"");
+  drawNumberLine("exSvg", sol);
+}
+
+/* ---------- Simulator & misi ---------- */
+function updateSim(){
+  const k=parseInt($("simKarung").value)||0, r=parseFloat($("simRaf").value)||0,
+        t=parseFloat($("simTara").value)||0, h=parseFloat($("simHarga").value)||0;
+  $("simKarungVal").textContent=k+" karung"; $("simRafVal").textContent=r+"%"; $("simTaraVal").textContent=String(t).replace(".",",")+" kg";
+  const bruto=k*50, pot=bruto*r/100, tara=k*t, netto=bruto-pot-tara, uang=netto*h;
+  $("nBruto").textContent=fmt(bruto)+" kg"; $("nRaf").textContent="− "+fmt(pot)+" kg";
+  $("nTara").textContent="− "+fmt(tara)+" kg"; $("nNetto").textContent=fmt(netto)+" kg";
+  $("nUang").textContent="Rp"+fmt(uang);
+}
+let karung=0;
+function setKarung(n){
+  karung=Math.max(0,Math.min(200,n));
+  const total=3200+50*karung;
+  $("misiKarung").textContent=karung+" karung";
+  $("misiTotal").textContent="Total "+fmt(total)+" kg";
+  $("misiBar").style.width=Math.min(100,total/8000*100)+"%";
+  $("misiBarWrap").className="bar"+(total>8000?" over":"");
+  const fb=$("misiFb");
+  if(total>8000){ fb.className="feedback bad"; fb.innerHTML="<b>Kelebihan muatan!</b> Total "+fmt(total)+" kg melebihi batas 8.000 kg. Karung ke-"+karung+" ditolak. Kurangi karung sampai totalnya paling banyak 8.000 kg."; }
+  else if(karung===96){ fb.className="feedback ok"; fb.innerHTML="<b>Tepat di batas aman.</b> 96 karung membuat total tepat 8.000 kg. Coba tambah 1 karung dan amati peringatannya."; }
+  else if(karung>0){ fb.className="feedback info"; fb.innerHTML="Masih aman. Sisa ruang muatan "+fmt(8000-total)+" kg, setara "+Math.floor((8000-total)/50)+" karung lagi."; }
+  else { fb.className="feedback"; fb.style.display="none"; }
+}
+function ubahKarung(d){ setKarung(karung+d); }
+function isiMaksimal(){ setKarung(96); }
+function ujiNilai(){
+  const x=parseFloat($("ujiX").value); const fb=$("ujiFb");
+  if(isNaN(x)){ fb.className="feedback bad"; fb.textContent="Masukkan nilai x terlebih dahulu."; return; }
+  const total=3200+50*x, ok=total<=8000 && x>=0;
+  state.misiUji++;
+  fb.className="feedback "+(ok?"ok":"bad");
+  fb.innerHTML="Untuk x = "+numText(x)+": 3.200 + 50×"+numText(x)+" = "+fmt(total)+" kg. Nilai ini <b>"+(ok?"memenuhi":"tidak memenuhi")+"</b> 3.200 + 50x ≤ 8.000."+(ok?" Nilai ini termasuk himpunan penyelesaian.":" Nilai ini ditolak karena melebihi batas atau tidak masuk akal untuk banyak karung.");
+  updateProgress();
+}
+
+/* ---------- LKPD ---------- */
+const LKPD=[
+  {ans:250, hint:"Petunjuk: potongan = rafaksi% × bruto = 10/100 × 2.500.", ok:"Benar. Potongan rafaksi Bu Sari adalah 250 kg."},
+  {ans:1530, hint:"Petunjuk: hitung potongannya dulu, 14% × 1.800 = 252 kg. Lalu netto = bruto − tara − potongan.", ok:"Benar. Netto pada nota adalah 1.800 − 18 − 252 = 1.530 kg."},
+  {ans:64, hint:"Petunjuk: 50x ≤ 6.000 − 2.800 = 3.200, lalu bagi kedua ruas dengan 50.", ok:"Benar. x ≤ 64, jadi paling banyak 64 karung."},
+  {ans:2112000, hint:"Petunjuk: netto = 2.000 − 40 − 200 = 1.760 kg. Kalikan dengan harga Rp1.200.", ok:"Benar. Uang Pak Darto = 1.760 × Rp1.200 = Rp2.112.000."}
+];
+function petunjuk(id){
+  const n=parseInt(id.slice(1)); const el=$(id);
+  el.className="feedback info"; el.textContent=LKPD[n-1].hint;
+}
+function periksaLKPD(n){
+  const raw=String($("lk"+n).value).replace(/\./g,"").replace(/,/g,".").trim();
+  const v=parseFloat(raw); const fb=$("lkFb"+n);
+  if(v===LKPD[n-1].ans){ state.lkpd[n-1]=true; fb.className="feedback ok"; fb.textContent=LKPD[n-1].ok; }
+  else { state.lkpd[n-1]=false; fb.className="feedback bad"; fb.textContent="Belum tepat. Periksa kembali hitungan kelompokmu, gunakan petunjuk bila perlu, lalu coba lagi."; }
+  $("lkpdScore").textContent=state.lkpd.filter(Boolean).length;
+  updateProgress();
+}
+
+/* ---------- Latihan garis bilangan ---------- */
+const GB=[
+  {q:"x + 4 > 9", sol:"x>5", bul:"kosong", arah:"kanan", why:"x > 5, bulatan kosong, arsir ke kanan."},
+  {q:"2x ≤ 10", sol:"x<=5", bul:"penuh", arah:"kiri", why:"x ≤ 5, bulatan penuh, arsir ke kiri."},
+  {q:"−3x > 12", sol:"x<-4", bul:"kosong", arah:"kiri", why:"Dibagi −3 tanda berbalik: x < −4, bulatan kosong, arsir ke kiri."}
+];
+const SOLOPTS=[["x>5","x > 5"],["x>=5","x ≥ 5"],["x<5","x < 5"],["x<=5","x ≤ 5"],["x<-4","x < −4"],["x>-4","x > −4"],["x<=-4","x ≤ −4"],["x>=-4","x ≥ −4"]];
+function buildGB(){
+  $("gbLatihan").innerHTML=GB.map((g,i)=>{
+    const opts=SOLOPTS.map(o=>'<label><input type="radio" name="gbSol'+i+'" value="'+o[0]+'"> '+o[1]+'</label>').join("");
+    return '<div class="q"><p><span class="no">Latihan '+(i+1)+'.</span> Selesaikan <b>'+g.q+'</b>.</p>'
+      +'<label>Himpunan penyelesaian</label><div class="opts">'+opts+'</div>'
+      +'<label>Bulatan</label><div class="opts"><label><input type="radio" name="gbBul'+i+'" value="kosong"> Kosong</label><label><input type="radio" name="gbBul'+i+'" value="penuh"> Penuh</label></div>'
+      +'<label>Arah arsir</label><div class="opts"><label><input type="radio" name="gbArah'+i+'" value="kiri"> Ke kiri</label><label><input type="radio" name="gbArah'+i+'" value="kanan"> Ke kanan</label></div></div>';
+  }).join("");
+}
+function periksaGB(){
+  const msgs=[];
+  GB.forEach((g,i)=>{
+    const s=document.querySelector('input[name="gbSol'+i+'"]:checked'),
+          b=document.querySelector('input[name="gbBul'+i+'"]:checked'),
+          a=document.querySelector('input[name="gbArah'+i+'"]:checked');
+    const ok = s && b && a && s.value===g.sol && b.value===g.bul && a.value===g.arah;
+    state.gb[i]=!!ok;
+    msgs.push("Latihan "+(i+1)+": "+(ok?"benar. ":"belum tepat. ")+g.why);
+  });
+  const fb=$("gbFb"); const n=state.gb.filter(Boolean).length;
+  fb.className="feedback "+(n===3?"ok":"info");
+  fb.innerHTML="<b>"+n+" dari 3 latihan benar.</b><br>"+msgs.join("<br>");
+  updateProgress();
+}
+function periksaPenguatan(){
+  const v=document.querySelector('input[name="peng"]:checked'); const fb=$("pengFb");
+  if(v && v.value==="a"){ state.peng=true; fb.className="feedback ok"; fb.innerHTML="Benar. −4x + 8 ≤ 28 → −4x ≤ 20 → <b>x ≥ −5</b> (tanda berbalik), bulatan penuh, arsir ke kanan. Nilai uji: x = 0 memenuhi, x = −6 tidak memenuhi."; }
+  else { state.peng=false; fb.className="feedback bad"; fb.textContent="Belum tepat. Kurangi kedua ruas dengan 8, lalu perhatikan apa yang terjadi saat dibagi −4."; }
+}
+
+/* ---------- Kuis ---------- */
+const KUIS=[
+  {q:"Rafaksi 12% dikenakan pada singkong bruto 3.000 kg. Berapa kg potongan rafaksinya?", opts:["300 kg","360 kg","420 kg","480 kg"], ans:1, why:"12% × 3.000 = 360 kg."},
+  {q:"Bruto 1.500 kg, tara 30 kg, rafaksi 10%. Berat nettonya adalah …", opts:["1.320 kg","1.350 kg","1.470 kg","1.200 kg"], ans:0, why:"Potongan 150 kg. Netto = 1.500 − 30 − 150 = 1.320 kg."},
+  {q:"Bentuk pertidaksamaan untuk “berat total truk paling banyak 8.000 kg” dengan truk kosong 3.200 kg dan x karung @50 kg adalah …", opts:["3.200 + 50x = 8.000","3.200 + 50x ≤ 8.000","50x − 3.200 ≤ 8.000","3.200 + 50x ≥ 8.000"], ans:1, why:"“Paling banyak” berarti ≤, dan berat total adalah 3.200 + 50x."},
+  {q:"Penyelesaian dari 50x ≤ 4.800 adalah …", opts:["x ≤ 86","x ≥ 96","x ≤ 96","x < 96"], ans:2, why:"Kedua ruas dibagi 50: x ≤ 96. Nilai 96 termasuk karena tandanya ≤."},
+  {q:"Penyelesaian dari 2x + 6 > 14 adalah …", opts:["x > 4","x < 4","x > 10","x ≥ 4"], ans:0, why:"2x > 8, sehingga x > 4."},
+  {q:"Pada garis bilangan, penyelesaian x ≤ 5 digambarkan dengan …", opts:["Bulatan kosong, arsir ke kiri","Bulatan penuh, arsir ke kanan","Bulatan kosong, arsir ke kanan","Bulatan penuh, arsir ke kiri"], ans:3, why:"Tanda ≤ memakai bulatan penuh dan arsir menuju nilai yang lebih kecil."},
+  {q:"Penyelesaian dari −3x ≥ 12 adalah … (hati-hati!)", opts:["x ≥ −4","x ≤ −4","x ≥ 4","x ≤ 4"], ans:1, why:"Dibagi −3, tanda berbalik: x ≤ −4."},
+  {q:"Petani ingin uang minimal Rp1.800.000. Harga Rp1.200/kg. Netto minimal yang dibutuhkan adalah …", opts:["1.200 kg","1.500 kg","1.800 kg","2.160 kg"], ans:1, why:"1.800.000 ÷ 1.200 = 1.500 kg. Kata “minimal” berarti netto ≥ 1.500 kg."}
+];
+function buildKuis(){
+  $("kuisBox").innerHTML=KUIS.map((k,i)=>{
+    const opts=k.opts.map((o,j)=>'<label><input type="radio" name="kuis'+i+'" value="'+j+'"> '+o+'</label>').join("");
+    return '<div class="q"><p><span class="no">Soal '+(i+1)+' dari 8.</span> '+k.q+'</p><div class="opts">'+opts+'</div>'
+      +'<div style="margin-top:8px"><button type="button" onclick="periksaKuis('+i+')">Periksa</button></div>'
+      +'<div class="feedback" id="kuisFb'+i+'"></div></div>';
+  }).join("");
+}
+function periksaKuis(i){
+  const v=document.querySelector('input[name="kuis'+i+'"]:checked'); const fb=$("kuisFb"+i);
+  if(!v){ fb.className="feedback bad"; fb.textContent="Pilih satu jawaban terlebih dahulu."; return; }
+  const ok=parseInt(v.value)===KUIS[i].ans;
+  state.kuis[i]=ok;
+  fb.className="feedback "+(ok?"ok":"bad");
+  fb.innerHTML=(ok?"<b>Benar.</b> ":"<b>Belum tepat.</b> ")+KUIS[i].why;
+  $("kuisScore").textContent=state.kuis.filter(x=>x===true).length;
+  updateProgress();
+}
+
+/* ---------- Exit ticket ---------- */
+function periksaExit(){
+  const s=document.querySelector('input[name="exSol"]:checked'),
+        b=document.querySelector('input[name="exBul"]:checked'),
+        a=document.querySelector('input[name="exArah"]:checked');
+  const fb=$("exitFb");
+  if(!s||!b||!a){ fb.className="feedback bad"; fb.textContent="Lengkapi ketiga pilihan exit ticket terlebih dahulu."; return; }
+  const tanda = s.value==="x<-5";
+  const bulatan = b.value==="kosong" && a.value==="kiri";
+  state.exit={penuh:tanda&&bulatan, tanda, bulatan, done:true};
+  fb.className="feedback "+(state.exit.penuh?"ok":"info");
+  fb.innerHTML=(state.exit.penuh?"<b>Exit ticket benar penuh.</b> ":"<b>Exit ticket belum penuh.</b> ")
+    +"−2x &gt; 10 dibagi −2 menghasilkan <b>x &lt; −5</b>: tanda berbalik "+(tanda?"(kamu benar)":"(periksa kembali pembagian dengan bilangan negatif)")
+    +", bulatan kosong dan arsir ke kiri "+(bulatan?"(kamu benar)":"(tanda &lt; memakai bulatan kosong menuju nilai lebih kecil)")+".";
+  drawNumberLine("exitSvg", solveIneq(-2,0,">",10));
+  updateProgress();
+}
+
+/* ---------- Kemajuan & unduh ---------- */
+function updateProgress(){
+  let done=0;
+  if(state.awal!==null) done++;
+  if(state.misiUji>=2) done++;
+  if(state.lkpd.every(Boolean) && state.gb.every(Boolean)) done++;
+  if(state.kuis.every(x=>x!==null)) done++;
+  if(state.exit.done) done++;
+  $("progBar").style.width=(done/5*100)+"%";
+  $("progText").textContent=done+" dari 5 tahap selesai";
+}
+function unduhHasil(){
+  const nama=$("nama").value.trim()||"(belum diisi)", kelas=$("kelas").value||"(belum diisi)",
+        kel=$("kelompok").value.trim()||"(belum diisi)", peran=$("peran").value||"(belum diisi)";
+  const kuisBenar=state.kuis.filter(x=>x===true).length;
+  const lines=[
+    "HASIL BELAJAR PtLSV — MISTERI RAFAKSI DI TIMBANGAN TAPIOKA",
+    "SMP Negeri 1 Terusan Nunyai · Matematika Kelas VIII",
+    "",
+    "Nama: "+nama, "Kelas: "+kelas, "Kelompok: "+kel, "Peran: "+peran,
+    "Tanggal: "+new Date().toLocaleString("id-ID"),
+    "",
+    "ASESMEN AWAL: "+(state.awal===null?"belum dikerjakan":state.awal+" dari 3 ("+(state.awal>=2?"Siap":"Belum siap")+")"),
+    "LKPD MISI DETEKTIF: "+state.lkpd.map((v,i)=>"Kasus "+(i+1)+" "+(v?"benar":"belum benar")).join("; "),
+    "LATIHAN GARIS BILANGAN: "+state.gb.filter(Boolean).length+" dari 3 benar",
+    "PENGUATAN: "+(state.peng?"benar":"belum benar/belum dikerjakan"),
+    "KUIS POS TIMBANG: "+kuisBenar+" dari 8",
+    "EXIT TICKET −2x > 10: "+(state.exit.done?("penyelesaian "+(state.exit.tanda?"benar":"belum benar")+"; bulatan & arah "+(state.exit.bulatan?"benar":"belum benar")+"; penuh "+(state.exit.penuh?"ya":"belum")):"belum dikerjakan"),
+    "",
+    "REFLEKSI:",
+    "1. Tanda berbalik: "+($("ref1").value.trim()||"(kosong)"),
+    "2. Kesalahan yang hampir dilakukan: "+($("ref2").value.trim()||"(kosong)"),
+    "3. Sikap terhadap batas muatan: "+($("ref3").value.trim()||"(kosong)"),
+    "4. Tindakan gotong royong: "+($("ref4").value.trim()||"(kosong)"),
+    "",
+    "Kunci ringkas: Misi 3.200 + 50x ≤ 8.000 → x ≤ 96. Exit ticket x < −5, bulatan kosong, arsir kiri."
+  ];
+  const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="hasil-ptlsv-"+nama.replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+/* ---------- Init ---------- */
+buildGB(); buildKuis(); updateSim(); setKarung(0); drawClock(); jelajahi(); updateProgress();
+</script>
+</body>
+</html>
