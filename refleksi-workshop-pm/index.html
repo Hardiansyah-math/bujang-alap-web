@@ -244,6 +244,12 @@
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
   .pesan-galat.tampil { display: block; }
+  .pesan-sukses {
+    display: none; background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #166534;
+    border-radius: 12px; padding: 11px 15px; font-size: .92rem; margin-bottom: 14px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .pesan-sukses.tampil { display: block; }
   .tombol-modal { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
   .tombol-modal .btn { min-width: 120px; }
 
@@ -447,6 +453,7 @@
   <div class="kotak-modal" role="dialog" aria-modal="true" aria-labelledby="judul-modal-admin">
     <h2 id="judul-modal-admin">Login Admin</h2>
     <p class="penjelas">Khusus pengelola papan. Admin dapat menghapus refleksi dari papan.</p>
+    <div class="pesan-sukses" id="sukses-admin" role="status"></div>
     <div class="pesan-galat" id="galat-admin" role="alert"></div>
     <form id="form-admin" novalidate>
       <div class="kolom-form">
@@ -460,6 +467,30 @@
       <div class="tombol-modal">
         <button type="button" class="btn btn-abu" id="btn-batal-admin">Batal</button>
         <button type="submit" class="btn btn-utama" id="btn-masuk-admin">Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal buat kata sandi baru (tautan reset kata sandi dari email Supabase) -->
+<div class="lapisan-modal" id="modal-reset">
+  <div class="kotak-modal" role="dialog" aria-modal="true" aria-labelledby="judul-modal-reset">
+    <h2 id="judul-modal-reset">Buat Kata Sandi Baru</h2>
+    <p class="penjelas">Masukkan kata sandi baru untuk akun admin Anda.</p>
+    <div class="pesan-galat" id="galat-reset" role="alert"></div>
+    <form id="form-reset" novalidate>
+      <div class="kolom-form">
+        <label for="input-sandi-baru">Kata sandi baru <span class="wajib">*</span></label>
+        <input type="password" id="input-sandi-baru" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+        <p class="petunjuk">Minimal 6 karakter.</p>
+      </div>
+      <div class="kolom-form">
+        <label for="input-sandi-baru-ulang">Ulangi kata sandi baru <span class="wajib">*</span></label>
+        <input type="password" id="input-sandi-baru-ulang" placeholder="Ketik ulang kata sandi baru" autocomplete="new-password" />
+      </div>
+      <div class="tombol-modal">
+        <button type="button" class="btn btn-abu" id="btn-batal-reset">Batal</button>
+        <button type="submit" class="btn btn-utama" id="btn-simpan-sandi-baru">Simpan</button>
       </div>
     </form>
   </div>
@@ -494,6 +525,9 @@
   var tandaData = "";
   var idDihapus = null;
   var kataCari = "";
+  /* Token pemulihan dari tautan reset kata sandi: hanya di memori selama
+     halaman terbuka, tidak pernah disimpan ke penyimpanan browser. */
+  var tokenReset = "";
 
   function ambilToken() {
     try { return sessionStorage.getItem(KUNCI_TOKEN) || ""; } catch (e) { return ""; }
@@ -849,15 +883,24 @@
     el(id).classList.add("tampil");
     if (fokusId) setTimeout(function () { el(fokusId).focus(); }, 30);
   }
-  function tutupModal(id) { el(id).classList.remove("tampil"); }
-  ["modal-form", "modal-hapus", "modal-admin"].forEach(function (id) {
+  function tutupModal(id) {
+    el(id).classList.remove("tampil");
+    if (id === "modal-reset") {
+      /* Menutup modal reset (berhasil, batal, atau Escape) membuang token
+         pemulihan dari memori dan membersihkan hash dari alamat. */
+      tokenReset = "";
+      el("form-reset").reset();
+      bersihkanHash();
+    }
+  }
+  ["modal-form", "modal-hapus", "modal-admin", "modal-reset"].forEach(function (id) {
     el(id).addEventListener("click", function (e) {
       if (e.target === el(id)) tutupModal(id);
     });
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      ["modal-form", "modal-hapus", "modal-admin"].forEach(tutupModal);
+      ["modal-form", "modal-hapus", "modal-admin", "modal-reset"].forEach(tutupModal);
     }
   });
 
@@ -1033,9 +1076,7 @@
       tampilToast("Anda telah keluar dari mode admin.");
       return;
     }
-    tampilGalat("galat-admin", "");
-    el("form-admin").reset();
-    bukaModal("modal-admin", "input-email-admin");
+    bukaLoginAdmin();
   });
   el("btn-batal-admin").addEventListener("click", function () { tutupModal("modal-admin"); });
 
@@ -1080,6 +1121,110 @@
     });
   });
 
+  /* ---------- Reset kata sandi admin ----------
+     Tautan "Reset password" dari email Supabase membuka halaman ini dengan
+     access_token dan type=recovery pada location.hash. Token itu hanya
+     dipakai sekali untuk mengganti kata sandi lewat PUT /auth/v1/user. */
+  function bersihkanHash() {
+    try {
+      history.replaceState(null, document.title,
+        window.location.pathname + window.location.search);
+    } catch (e) { /* alamat tidak bisa diubah; abaikan */ }
+  }
+
+  function tampilSuksesAdmin(pesan) {
+    var kotak = el("sukses-admin");
+    if (pesan) { kotak.textContent = pesan; kotak.classList.add("tampil"); }
+    else { kotak.textContent = ""; kotak.classList.remove("tampil"); }
+  }
+
+  function bukaLoginAdmin() {
+    tampilGalat("galat-admin", "");
+    tampilSuksesAdmin("");
+    el("form-admin").reset();
+    bukaModal("modal-admin", "input-email-admin");
+  }
+
+  function periksaHashReset() {
+    var hash = window.location.hash || "";
+    if (hash.length < 2) return;
+    var params;
+    try { params = new URLSearchParams(hash.slice(1)); } catch (e) { return; }
+
+    if (params.get("error") || params.get("error_code") || params.get("error_description")) {
+      bersihkanHash();
+      bukaLoginAdmin();
+      tampilGalat("galat-admin",
+        "Tautan reset kata sandi sudah kedaluwarsa. Silakan minta email reset baru " +
+        "dari dashboard Supabase (Authentication → Users → Reset password), " +
+        "lalu buka tautan terbaru dari email tersebut.");
+      return;
+    }
+
+    var token = params.get("access_token");
+    if (token && params.get("type") === "recovery") {
+      tokenReset = token;
+      tampilGalat("galat-reset", "");
+      el("form-reset").reset();
+      bukaModal("modal-reset", "input-sandi-baru");
+    }
+  }
+
+  el("btn-batal-reset").addEventListener("click", function () { tutupModal("modal-reset"); });
+
+  el("form-reset").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var sandiBaru = el("input-sandi-baru").value;
+    var sandiBaruUlang = el("input-sandi-baru-ulang").value;
+
+    if (sandiBaru.length < 6) {
+      tampilGalat("galat-reset", "Kata sandi baru minimal 6 karakter.");
+      el("input-sandi-baru").focus();
+      return;
+    }
+    if (sandiBaru !== sandiBaruUlang) {
+      tampilGalat("galat-reset", "Ulangi kata sandi baru tidak sama dengan kata sandi baru.");
+      el("input-sandi-baru-ulang").focus();
+      return;
+    }
+    if (!tokenReset) {
+      tampilGalat("galat-reset",
+        "Tautan reset kata sandi sudah kedaluwarsa. Silakan minta email reset baru " +
+        "dari dashboard Supabase (Authentication → Users → Reset password).");
+      return;
+    }
+    tampilGalat("galat-reset", "");
+
+    var tombol = el("btn-simpan-sandi-baru");
+    tombol.disabled = true; tombol.textContent = "Menyimpan…";
+    function selesai() { tombol.disabled = false; tombol.textContent = "Simpan"; }
+
+    fetch(SUPABASE_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + tokenReset,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ password: sandiBaru })
+    }).then(function (respons) {
+      return respons.text().then(function (teks) {
+        var isi = null;
+        if (teks) { try { isi = JSON.parse(teks); } catch (err) { isi = null; } }
+        if (!respons.ok) throw new Error(pesanGalatDari(isi, respons.status));
+        return isi;
+      });
+    }).then(function () {
+      selesai();
+      tutupModal("modal-reset"); /* membuang token dan membersihkan hash */
+      bukaLoginAdmin();
+      tampilSuksesAdmin("Kata sandi berhasil diubah. Silakan Login Admin dengan kata sandi baru.");
+    }).catch(function (galat) {
+      selesai();
+      tampilGalat("galat-reset", galat.message || "Gagal mengubah kata sandi.");
+    });
+  });
+
   /* ---------- Cari, sambung ulang, cetak ---------- */
   inputCari.addEventListener("input", function () {
     kataCari = inputCari.value.trim().toLowerCase();
@@ -1119,6 +1264,7 @@
   buatKolom();
   renderSemua();
   muatAwal();
+  periksaHashReset();
 })();
 </script>
 </body>
