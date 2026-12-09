@@ -342,7 +342,7 @@
       </span>
       <div class="tombol-kepala">
         <button type="button" class="btn btn-putih" id="btn-tulis">+ Tulis Refleksi</button>
-        <button type="button" class="btn btn-garis" id="btn-cetak">Cetak Rekap</button>
+        <button type="button" class="btn btn-garis" id="btn-cetak">Simpan PDF</button>
         <button type="button" class="btn btn-garis" id="btn-admin">Login Admin</button>
       </div>
     </div>
@@ -353,9 +353,10 @@
   <p class="cetak-tanggal" id="cetak-tanggal"></p>
 
   <div class="bar-rekap" id="bar-rekap">
-    <p><strong>Tampilan rekap.</strong> Untuk mencetak atau menyimpan sebagai PDF, gunakan menu
-    cetak pada browser Anda (Ctrl+P / Cmd+P) saat tampilan ini terbuka.</p>
-    <button type="button" class="btn btn-utama" id="btn-tutup-rekap">Tutup Rekap</button>
+    <p><strong>Tampilan rekap.</strong> Pada jendela cetak, pilih tujuan
+    'Simpan sebagai PDF' untuk menyimpan rekap ini sebagai berkas PDF.</p>
+    <button type="button" class="btn btn-utama" id="btn-cetak-rekap">Cetak / Simpan PDF</button>
+    <button type="button" class="btn btn-abu" id="btn-tutup-rekap">Tutup Rekap</button>
   </div>
 
   <div class="spanduk-lokal" id="spanduk-lokal" role="alert">
@@ -1243,7 +1244,7 @@
     });
   });
 
-  el("btn-cetak").addEventListener("click", function () {
+  function perbaruiTanggalRekap() {
     try {
       el("cetak-tanggal").textContent = "Rekap dicetak pada " +
         new Intl.DateTimeFormat("id-ID", {
@@ -1251,9 +1252,21 @@
           hour: "2-digit", minute: "2-digit"
         }).format(new Date()) + " • " + data.length + " refleksi";
     } catch (e) { el("cetak-tanggal").textContent = ""; }
+  }
+
+  /* Tombol "Simpan PDF" di kepala: buka tampilan rekap, lalu langsung
+     panggil jendela cetak browser agar pengguna bisa memilih tujuan
+     "Simpan sebagai PDF". */
+  el("btn-cetak").addEventListener("click", function () {
+    perbaruiTanggalRekap();
     document.body.classList.add("mode-rekap");
     window.scrollTo(0, 0);
     el("btn-tutup-rekap").focus();
+    window.print();
+  });
+  el("btn-cetak-rekap").addEventListener("click", function () {
+    perbaruiTanggalRekap();
+    window.print();
   });
   el("btn-tutup-rekap").addEventListener("click", function () {
     document.body.classList.remove("mode-rekap");
