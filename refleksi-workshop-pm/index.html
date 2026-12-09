@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Refleksi Guru — Workshop Pembelajaran Mendalam</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #dbeafe 0, #eff6ff 260px, #f4f8fd 100%);
+    color: #16324f;
+    line-height: 1.5;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 3px solid #93c5fd; outline-offset: 2px;
+  }
+
+  /* ---------- Kepala halaman ---------- */
+  header.kepala {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    box-shadow: 0 6px 24px rgba(29, 78, 216, .28);
+  }
+  .kepala-dalam { max-width: 1440px; margin: 0 auto; }
+  header.kepala h1 { margin: 0; font-size: clamp(1.7rem, 4.5vw, 2.5rem); letter-spacing: .2px; }
+  header.kepala .subjudul { margin: 2px 0 0; font-size: clamp(1rem, 2.6vw, 1.25rem); color: #dbeafe; font-weight: 600; }
+  .baris-kepala {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px;
+  }
+  .status-koneksi {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
+    padding: 7px 14px; border-radius: 999px; font-size: .92rem; font-weight: 600;
+  }
+  .titik { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; flex: none; }
+  .titik.hijau { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.35); }
+  .titik.kuning { background: #facc15; box-shadow: 0 0 0 3px rgba(250,204,21,.35); }
+  .tombol-kepala { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
+  .btn {
+    border: 0; border-radius: 10px; padding: 10px 18px; min-height: 44px;
+    font-weight: 700; font-size: .95rem; transition: filter .15s ease, transform .1s ease;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn-putih { background: #fff; color: #1d4ed8; }
+  .btn-garis { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.75); }
+  .btn-utama { background: #2563eb; color: #fff; }
+  .btn-bahaya { background: #dc2626; color: #fff; }
+  .btn-abu { background: #e2e8f0; color: #334155; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 20px 16px 8px; }
+
+  /* ---------- Spanduk mode lokal ---------- */
+  .spanduk-lokal {
+    display: none; gap: 12px; align-items: center; flex-wrap: wrap;
+    background: #fef9c3; border: 1.5px solid #facc15; color: #713f12;
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; font-size: .95rem;
+  }
+  .spanduk-lokal.tampil { display: flex; }
+  .spanduk-lokal p { margin: 0; flex: 1 1 260px; }
+  .spanduk-lokal .btn { background: #eab308; color: #422006; min-height: 40px; padding: 8px 16px; }
+
+  /* ---------- Panel pengantar & statistik ---------- */
+  .panel-atas {
+    background: #fff; border-radius: 16px; padding: 20px 22px;
+    box-shadow: 0 2px 14px rgba(30, 64, 175, .08);
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px 28px; align-items: start;
+  }
+  .panel-atas h2 { margin: 0 0 6px; font-size: 1.15rem; color: #1e40af; }
+  .panel-atas p { margin: 0; color: #3d5a76; font-size: .96rem; }
+  .statistik { display: flex; gap: 14px; }
+  .kotak-stat {
+    flex: 1; text-align: center; background: #eff6ff; border: 1px solid #bfdbfe;
+    border-radius: 14px; padding: 12px 8px;
+  }
+  .kotak-stat .angka { font-size: 1.9rem; font-weight: 800; color: #1d4ed8; line-height: 1.1; }
+  .kotak-stat .label { font-size: .82rem; color: #3d5a76; font-weight: 600; }
+  .kotak-cari { grid-column: 1 / -1; }
+  .kotak-cari label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 6px; color: #1e40af; }
+  .kotak-cari input {
+    width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid #bfdbfe;
+    border-radius: 10px; background: #f8fbff; color: #16324f;
+  }
+  .info-cari { margin: 8px 0 0; font-size: .88rem; color: #52708d; display: none; }
+  .info-cari.tampil { display: block; }
+
+  /* ---------- Papan 4 kolom ---------- */
+  .papan {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px; margin-top: 20px; align-items: start;
+  }
+  .kolom {
+    border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.55);
+    border: 1px solid #dbeafe; min-height: 220px;
+  }
+  .kepala-kolom { padding: 16px 16px 14px; color: #fff; }
+  .kolom-pemahaman .kepala-kolom { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+  .kolom-berkesan  .kepala-kolom { background: linear-gradient(135deg, #be185d, #ec4899); }
+  .kolom-rencana   .kepala-kolom { background: linear-gradient(135deg, #047857, #10b981); }
+  .kolom-tantangan .kepala-kolom { background: linear-gradient(135deg, #b45309, #d97706); }
+  .baris-judul-kolom { display: flex; align-items: center; gap: 10px; }
+  .ikon-kolom { font-size: 1.5rem; line-height: 1; }
+  .kepala-kolom h2 { margin: 0; font-size: 1.08rem; flex: 1; }
+  .hitungan {
+    background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 11px;
+    font-weight: 800; font-size: .9rem; min-width: 34px; text-align: center;
+  }
+  .tombol-tambah-kolom {
+    width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0;
+    background: #fff; font-size: 1.35rem; font-weight: 800; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  .kolom-pemahaman .tombol-tambah-kolom { color: #1d4ed8; }
+  .kolom-berkesan  .tombol-tambah-kolom { color: #be185d; }
+  .kolom-rencana   .tombol-tambah-kolom { color: #047857; }
+  .kolom-tantangan .tombol-tambah-kolom { color: #b45309; }
+  .pemandu-kolom { margin: 8px 0 0; font-size: .9rem; color: rgba(255,255,255,.94); }
+  .daftar-kartu { padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .kosong {
+    text-align: center; color: #52708d; font-size: .92rem; padding: 22px 12px;
+    border: 1.5px dashed #bfdbfe; border-radius: 12px; background: rgba(255,255,255,.7);
+  }
+
+  /* ---------- Kartu refleksi ---------- */
+  .kartu {
+    background: #fff; border-radius: 14px; padding: 15px 16px 12px;
+    box-shadow: 0 2px 10px rgba(30, 64, 175, .10); border: 1px solid #e3edf9;
+  }
+  .kartu.tersembunyi { display: none; }
+  .nama-guru { font-weight: 800; font-size: 1rem; color: #123a5f; overflow-wrap: anywhere; }
+  .lencana-baris { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .lencana {
+    font-size: .76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    overflow-wrap: anywhere;
+  }
+  .kolom-pemahaman .lencana { background: #dbeafe; color: #1e40af; }
+  .kolom-berkesan  .lencana { background: #fce7f3; color: #9d174d; }
+  .kolom-rencana   .lencana { background: #d1fae5; color: #065f46; }
+  .kolom-tantangan .lencana { background: #fef3c7; color: #92400e; }
+  .isi-refleksi { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .96rem; color: #24455f; }
+  .kaki-kartu {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid #edf3fa;
+  }
+  .waktu { font-size: .8rem; color: #7b93a9; margin-right: auto; }
+  .btn-kecil {
+    border: 1px solid #d7e5f2; background: #f4f9fd; color: #2b5170;
+    border-radius: 999px; padding: 7px 13px; min-height: 36px;
+    font-size: .85rem; font-weight: 700;
+  }
+  .btn-kecil:hover { background: #e6f0fa; }
+  .btn-suka.disukai { background: #fce7f3; border-color: #f9a8d4; color: #9d174d; cursor: default; }
+  .btn-suka:disabled { opacity: .75; }
+
+  footer.kaki {
+    text-align: center; color: #52708d; font-size: .9rem;
+    padding: 26px 16px 34px;
+  }
+  .cetak-tanggal { display: none; }
+
+  /* ---------- Modal ---------- */
+  .lapisan-modal {
+    position: fixed; inset: 0; background: rgba(15, 40, 70, .55);
+    display: none; align-items: flex-start; justify-content: center;
+    padding: 18px 12px; overflow-y: auto; z-index: 50;
+  }
+  .lapisan-modal.tampil { display: flex; }
+  .kotak-modal {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 620px;
+    padding: 24px 24px 20px; box-shadow: 0 18px 50px rgba(15,40,70,.35);
+    margin: auto 0;
+  }
+  .kotak-modal h2 { margin: 0 0 4px; color: #1e40af; font-size: 1.35rem; }
+  .kotak-modal .penjelas { margin: 0 0 16px; color: #52708d; font-size: .92rem; }
+  .kolom-form { margin-bottom: 14px; }
+  .kolom-form > label, .label-form { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; color: #1e3a56; }
+  .wajib { color: #dc2626; }
+  .kolom-form input[type="text"], .kolom-form input[type="email"],
+  .kolom-form input[type="password"], .kolom-form textarea {
+    width: 100%; min-height: 46px; padding: 10px 13px; border: 1.5px solid #c9dcf0;
+    border-radius: 10px; background: #fbfdff; color: #16324f;
+  }
+  .kolom-form textarea { min-height: 130px; resize: vertical; }
+  .dua-kolom-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .petunjuk { font-size: .83rem; color: #6b87a0; margin: 5px 0 0; }
+  .pilihan-kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pilihan-kolom label {
+    display: flex; align-items: center; gap: 9px; padding: 12px 13px; min-height: 52px;
+    border: 1.5px solid #d7e5f2; border-radius: 12px; cursor: pointer;
+    font-weight: 700; font-size: .92rem; background: #fbfdff;
+  }
+  .pilihan-kolom input { width: 19px; height: 19px; flex: none; accent-color: #2563eb; }
+  .pilihan-kolom label:has(input:checked) { border-color: #2563eb; background: #eff6ff; box-shadow: 0 0 0 2px #bfdbfe inset; }
+  .pilihan-kolom label.pilih-berkesan:has(input:checked) { border-color: #db2777; background: #fdf2f8; box-shadow: 0 0 0 2px #fbcfe8 inset; }
+  .pilihan-kolom label.pilih-rencana:has(input:checked) { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 2px #a7f3d0 inset; }
+  .pilihan-kolom label.pilih-tantangan:has(input:checked) { border-color: #d97706; background: #fffbeb; box-shadow: 0 0 0 2px #fde68a inset; }
+  .kotak-pemandu {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+    padding: 12px 15px; font-size: .95rem; color: #1e40af; margin-bottom: 14px;
+  }
+  .pesan-galat {
+    display: none; background: #fef2f2; border: 1.5px solid #fecaca; color: #991b1b;
+    border-radius: 12px; padding: 11px 15px; font-size: .92rem; margin-bottom: 14px;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .pesan-galat.tampil { display: block; }
+  .tombol-modal { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px; }
+  .tombol-modal .btn { min-width: 120px; }
+  #input-kode, #input-kode-hapus {
+    max-width: 200px; letter-spacing: 6px; font-size: 1.15rem; font-weight: 800; text-align: center;
+  }
+
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+    bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: #14532d; color: #fff; padding: 12px 20px; border-radius: 999px;
+    font-weight: 700; font-size: .94rem; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+    z-index: 60; max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.tampil { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- Responsif ---------- */
+  @media (max-width: 1100px) { .papan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .panel-atas { grid-template-columns: 1fr; }
+    .tombol-kepala { margin-left: 0; }
+    .tombol-kepala .btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 620px) {
+    .papan { grid-template-columns: 1fr; }
+    .dua-kolom-form, .pilihan-kolom { grid-template-columns: 1fr; }
+    header.kepala { padding: 22px 16px 20px; }
+    main { padding: 16px 12px 4px; }
+    .kotak-modal { padding: 20px 17px 16px; }
+    .tombol-modal .btn { flex: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .toast, .btn { transition: none; }
+  }
+
+  /* ---------- Cetak rekap ---------- */
+  @media print {
+    body { background: #fff; padding-bottom: 0; }
+    header.kepala { background: #fff; color: #000; box-shadow: none; padding: 0 0 10px; }
+    header.kepala .subjudul { color: #333; }
+    .baris-kepala, .panel-atas, .spanduk-lokal, .lapisan-modal, .toast,
+    .tombol-tambah-kolom, .kaki-kartu, .kosong { display: none !important; }
+    .cetak-tanggal { display: block; color: #444; font-size: .9rem; margin: 0 0 14px; }
+    main { padding: 0; max-width: none; }
+    .papan { display: block; margin-top: 0; }
+    .kolom { border: 0; background: #fff; min-height: 0; margin-bottom: 22px; overflow: visible; }
+    .kepala-kolom {
+      color: #000; background: #eef2f7 !important; border: 1px solid #cbd5e1;
+      border-radius: 8px; padding: 10px 14px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .pemandu-kolom { color: #333; }
+    .hitungan { background: #fff; border: 1px solid #94a3b8; }
+    .daftar-kartu { padding: 10px 0 0; }
+    .kartu {
+      box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .kartu.tersembunyi { display: block !important; }
+    .lencana { border: 1px solid #cbd5e1; background: #f8fafc !important; color: #333 !important; }
+    footer.kaki { padding: 14px 0 0; color: #444; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kepala">
+  <div class="kepala-dalam">
+    <h1>Refleksi Guru</h1>
+    <p class="subjudul">Workshop Pembelajaran Mendalam</p>
+    <div class="baris-kepala">
+      <span class="status-koneksi" role="status" aria-live="polite">
+        <span class="titik" id="titik-status"></span>
+        <span id="teks-status">Menyambung ke papan bersama…</span>
+      </span>
+      <div class="tombol-kepala">
+        <button type="button" class="btn btn-putih" id="btn-tulis">+ Tulis Refleksi</button>
+        <button type="button" class="btn btn-garis" id="btn-cetak">Cetak Rekap</button>
+        <button type="button" class="btn btn-garis" id="btn-admin">Login Admin</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <p class="cetak-tanggal" id="cetak-tanggal"></p>
+
+  <div class="spanduk-lokal" id="spanduk-lokal" role="alert">
+    <p><strong>Mode lokal aktif.</strong> Papan bersama (cloud) belum bisa dihubungi, jadi refleksi
+    yang ditulis saat ini hanya tersimpan di perangkat ini dan belum terlihat oleh guru lain.
+    Anda tetap bisa menulis, mengubah, menghapus, dan menyukai refleksi seperti biasa.</p>
+    <button type="button" class="btn" id="btn-sambung-ulang">Coba sambung ulang</button>
+  </div>
+
+  <section class="panel-atas" aria-label="Pengantar dan statistik">
+    <div>
+      <h2>Selamat datang di papan refleksi bersama</h2>
+      <p>Terima kasih sudah mengikuti Workshop Pembelajaran Mendalam. Tuliskan refleksi Anda pada
+      salah satu kolom di bawah — satu guru boleh menulis di lebih dari satu kolom. Saat menulis,
+      buatlah <strong>Kode Edit 4 digit</strong> dan ingat baik-baik: kode itu dipakai bila Anda
+      ingin mengubah atau menghapus tulisan Anda sendiri.</p>
+    </div>
+    <div class="statistik">
+      <div class="kotak-stat">
+        <div class="angka" id="stat-total">0</div>
+        <div class="label">Total refleksi</div>
+      </div>
+      <div class="kotak-stat">
+        <div class="angka" id="stat-guru">0</div>
+        <div class="label">Guru berpartisipasi</div>
+      </div>
+    </div>
+    <div class="kotak-cari">
+      <label for="input-cari">Cari refleksi</label>
+      <input type="search" id="input-cari" placeholder="Ketik nama guru, sekolah, mata pelajaran, atau kata dalam isi refleksi…" autocomplete="off" />
+      <p class="info-cari" id="info-cari"></p>
+    </div>
+  </section>
+
+  <section class="papan" id="papan" aria-label="Papan refleksi"></section>
+</main>
+
+<footer class="kaki">Refleksi Guru — Workshop Pembelajaran Mendalam • Papan bersama untuk guru</footer>
+
+<!-- Modal tulis / ubah refleksi -->
+<div class="lapisan-modal" id="modal-form">
+  <div class="kotak-modal" role="dialog" aria-modal="true" aria-labelledby="judul-modal-form">
+    <h2 id="judul-modal-form">Tulis Refleksi</h2>
+    <p class="penjelas" id="penjelas-modal-form">Isi nama dan refleksi Anda, lalu pilih kolom yang paling sesuai.</p>
+    <div class="pesan-galat" id="galat-form" role="alert"></div>
+    <form id="form-refleksi" novalidate>
+      <div class="kolom-form">
+        <label for="input-nama">Nama guru <span class="wajib">*</span></label>
+        <input type="text" id="input-nama" maxlength="80" placeholder="Nama lengkap Anda" autocomplete="name" />
+      </div>
+      <div class="dua-kolom-form">
+        <div class="kolom-form">
+          <label for="input-sekolah">Sekolah</label>
+          <input type="text" id="input-sekolah" maxlength="100" placeholder="Nama sekolah" autocomplete="organization" />
+        </div>
+        <div class="kolom-form">
+          <label for="input-mapel">Mata pelajaran</label>
+          <input type="text" id="input-mapel" maxlength="60" placeholder="Mis. Matematika" />
+        </div>
+      </div>
+      <div class="kolom-form">
+        <span class="label-form" id="label-pilihan-kolom">Pilih kolom refleksi</span>
+        <div class="pilihan-kolom" role="radiogroup" aria-labelledby="label-pilihan-kolom" id="pilihan-kolom"></div>
+      </div>
+      <div class="kotak-pemandu" id="kotak-pemandu"></div>
+      <div class="kolom-form">
+        <label for="input-isi">Isi refleksi <span class="wajib">*</span></label>
+        <textarea id="input-isi" maxlength="3000" placeholder="Tuliskan refleksi Anda di sini…"></textarea>
+      </div>
+      <div class="kolom-form">
+        <label for="input-kode">Kode Edit 4 digit <span class="wajib" id="wajib-kode">*</span></label>
+        <input type="text" id="input-kode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               placeholder="••••" autocomplete="off" />
+        <p class="petunjuk" id="petunjuk-kode">Buat kode 4 digit angka pilihan Anda sendiri dan ingat baik-baik —
+        kode ini diperlukan untuk mengubah atau menghapus refleksi ini nanti.</p>
+      </div>
+      <div class="tombol-modal">
+        <button type="button" class="btn btn-abu" id="btn-batal-form">Batal</button>
+        <button type="submit" class="btn btn-utama" id="btn-simpan">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal hapus -->
+<div class="lapisan-modal" id="modal-hapus">
+  <div class="kotak-modal" role="dialog" aria-modal="true" aria-labelledby="judul-modal-hapus">
+    <h2 id="judul-modal-hapus">Hapus refleksi ini?</h2>
+    <p class="penjelas" id="penjelas-hapus"></p>
+    <div class="pesan-galat" id="galat-hapus" role="alert"></div>
+    <form id="form-hapus" novalidate>
+      <div class="kolom-form" id="bungkus-kode-hapus">
+        <label for="input-kode-hapus">Kode Edit 4 digit <span class="wajib">*</span></label>
+        <input type="text" id="input-kode-hapus" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+               placeholder="••••" autocomplete="off" />
+        <p class="petunjuk">Masukkan Kode Edit yang dibuat saat refleksi ini ditulis.</p>
+      </div>
+      <div class="tombol-modal">
+        <button type="button" class="btn btn-abu" id="btn-batal-hapus">Batal</button>
+        <button type="submit" class="btn btn-bahaya" id="btn-konfirmasi-hapus">Hapus</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal login admin -->
+<div class="lapisan-modal" id="modal-admin">
+  <div class="kotak-modal" role="dialog" aria-modal="true" aria-labelledby="judul-modal-admin">
+    <h2 id="judul-modal-admin">Login Admin</h2>
+    <p class="penjelas">Khusus pengelola papan. Admin dapat menghapus dan mengubah refleksi tanpa Kode Edit.</p>
+    <div class="pesan-galat" id="galat-admin" role="alert"></div>
+    <form id="form-admin" novalidate>
+      <div class="kolom-form">
+        <label for="input-email-admin">Email admin</label>
+        <input type="email" id="input-email-admin" placeholder="email@contoh.id" autocomplete="username" />
+      </div>
+      <div class="kolom-form">
+        <label for="input-sandi-admin">Kata sandi</label>
+        <input type="password" id="input-sandi-admin" placeholder="Kata sandi admin" autocomplete="current-password" />
+      </div>
+      <div class="tombol-modal">
+        <button type="button" class="btn btn-abu" id="btn-batal-admin">Batal</button>
+        <button type="submit" class="btn btn-utama" id="btn-masuk-admin">Masuk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://faafvjshncoijwfungbv.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_ZNtX2VxJXWVtEDtNSxkoqA_rroGcVem";
+  var KUNCI_LOKAL = "refleksi_pm_local";
+  var KUNCI_DISUKAI = "refleksi_pm_disukai";
+  var KUNCI_TOKEN = "refleksi_pm_admin_token";
+
+  var KOLOM = [
+    { kunci: "pemahaman", ikon: "💡", judul: "Pemahaman Baru",
+      pemandu: "Hal baru apa yang Anda pahami tentang Pembelajaran Mendalam dari workshop ini?" },
+    { kunci: "berkesan", ikon: "❤️", judul: "Hal Paling Berkesan",
+      pemandu: "Momen atau materi apa yang paling berkesan dan menggugah Anda?" },
+    { kunci: "rencana", ikon: "🎯", judul: "Rencana Penerapan di Kelas",
+      pemandu: "Apa yang akan Anda terapkan di kelas Anda? Tuliskan langkah nyatanya." },
+    { kunci: "tantangan", ikon: "🤝", judul: "Tantangan & Dukungan",
+      pemandu: "Tantangan apa yang mungkin Anda hadapi, dan dukungan apa yang Anda butuhkan?" }
+  ];
+
+  /* ---------- Keadaan ---------- */
+  var mode = "memuat"; /* "memuat" | "cloud" | "lokal" */
+  var data = [];
+  var tandaData = "";
+  var idDiubah = null;
+  var idDihapus = null;
+  var kataCari = "";
+
+  function ambilToken() {
+    try { return sessionStorage.getItem(KUNCI_TOKEN) || ""; } catch (e) { return ""; }
+  }
+  function adminAktif() { return ambilToken() !== ""; }
+
+  function ambilDisukai() {
+    try {
+      var mentah = localStorage.getItem(KUNCI_DISUKAI);
+      var arr = mentah ? JSON.parse(mentah) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function simpanDisukai(arr) {
+    try { localStorage.setItem(KUNCI_DISUKAI, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  /* ---------- Elemen ---------- */
+  function el(id) { return document.getElementById(id); }
+  var papanEl = el("papan"), titikStatus = el("titik-status"), teksStatus = el("teks-status");
+  var spandukLokal = el("spanduk-lokal"), statTotal = el("stat-total"), statGuru = el("stat-guru");
+  var inputCari = el("input-cari"), infoCari = el("info-cari");
+  var toastEl = el("toast"), toastTimer = null;
+
+  function tampilToast(pesan) {
+    toastEl.textContent = pesan;
+    toastEl.classList.add("tampil");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("tampil"); }, 3200);
+  }
+
+  /* ---------- Waktu relatif ---------- */
+  function waktuRelatif(iso) {
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return "";
+    var selisih = Math.floor((Date.now() - t) / 1000);
+    if (selisih < 60) return "baru saja";
+    if (selisih < 3600) return Math.floor(selisih / 60) + " menit lalu";
+    if (selisih < 86400) return Math.floor(selisih / 3600) + " jam lalu";
+    if (selisih < 7 * 86400) return Math.floor(selisih / 86400) + " hari lalu";
+    try {
+      return new Intl.DateTimeFormat("id-ID", {
+        day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      }).format(new Date(t));
+    } catch (e) { return new Date(t).toLocaleString(); }
+  }
+
+  /* ---------- Panggilan Supabase ---------- */
+  function kepalaHeader() {
+    return {
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + (ambilToken() || SUPABASE_ANON_KEY),
+      "Content-Type": "application/json"
+    };
+  }
+
+  function pesanGalatDari(isi, status) {
+    if (isi && typeof isi === "object") {
+      if (isi.message) return String(isi.message);
+      if (isi.error_description) return String(isi.error_description);
+      if (isi.error) return String(isi.error);
+    }
+    return "Permintaan gagal (kode " + status + "). Silakan coba lagi.";
+  }
+
+  function panggilApi(jalur, pilihan) {
+    pilihan = pilihan || {};
+    return fetch(SUPABASE_URL + jalur, {
+      method: pilihan.method || "GET",
+      headers: kepalaHeader(),
+      body: pilihan.body ? JSON.stringify(pilihan.body) : undefined
+    }).then(function (respons) {
+      return respons.text().then(function (teks) {
+        var isi = null;
+        if (teks) { try { isi = JSON.parse(teks); } catch (e) { isi = teks; } }
+        if (!respons.ok) throw new Error(pesanGalatDari(isi, respons.status));
+        return isi;
+      });
+    });
+  }
+
+  function rpc(nama, body) {
+    return panggilApi("/rest/v1/rpc/" + nama, { method: "POST", body: body });
+  }
+
+  /* ---------- Data lokal ---------- */
+  function muatLokal() {
+    try {
+      var mentah = localStorage.getItem(KUNCI_LOKAL);
+      var arr = mentah ? JSON.parse(mentah) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function simpanLokal() {
+    try { localStorage.setItem(KUNCI_LOKAL, JSON.stringify(data)); } catch (e) {}
+  }
+  function idBaru() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "lokal-" + Date.now() + "-" + Math.floor(Math.random() * 1e9);
+  }
+
+  /* ---------- Muat data ---------- */
+  function urutkan(arr) {
+    return arr.slice().sort(function (a, b) {
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    });
+  }
+  function buatTanda(arr) {
+    return JSON.stringify(arr.map(function (r) {
+      return [r.id, r.created_at, r.nama, r.sekolah, r.mapel, r.kolom, r.isi, r.suka];
+    }));
+  }
+
+  function muatCloud() {
+    return panggilApi("/rest/v1/refleksi_pm?select=*&order=created_at.desc").then(function (baris) {
+      if (!Array.isArray(baris)) throw new Error("Jawaban server tidak dikenal.");
+      mode = "cloud";
+      data = urutkan(baris);
+      tandaData = buatTanda(data);
+      renderSemua();
+    });
+  }
+
+  function masukModeLokal() {
+    mode = "lokal";
+    data = urutkan(muatLokal());
+    tandaData = buatTanda(data);
+    renderSemua();
+  }
+
+  function muatAwal() {
+    muatCloud().catch(function () { masukModeLokal(); });
+  }
+
+  /* Muat ulang otomatis tiap 25 detik; lewati bila tab tidak terlihat. */
+  setInterval(function () {
+    if (document.hidden) return;
+    if (mode === "cloud") {
+      panggilApi("/rest/v1/refleksi_pm?select=*&order=created_at.desc").then(function (baris) {
+        if (!Array.isArray(baris)) return;
+        var baru = urutkan(baris);
+        if (buatTanda(baru) !== tandaData) {
+          data = baru; tandaData = buatTanda(data); renderSemua();
+        } else {
+          perbaruiLabelWaktu();
+        }
+      }).catch(function () { /* pertahankan data terakhir yang tampil */ });
+    } else if (mode === "lokal") {
+      perbaruiLabelWaktu();
+    }
+  }, 25000);
+
+  /* ---------- Render papan ---------- */
+  function buatKolom() {
+    papanEl.textContent = "";
+    KOLOM.forEach(function (k) {
+      var kolom = document.createElement("section");
+      kolom.className = "kolom kolom-" + k.kunci;
+      kolom.setAttribute("aria-label", k.judul);
+
+      var kepala = document.createElement("div");
+      kepala.className = "kepala-kolom";
+      var baris = document.createElement("div");
+      baris.className = "baris-judul-kolom";
+
+      var ikon = document.createElement("span");
+      ikon.className = "ikon-kolom"; ikon.textContent = k.ikon; ikon.setAttribute("aria-hidden", "true");
+      var judul = document.createElement("h2"); judul.textContent = k.judul;
+      var hitungan = document.createElement("span");
+      hitungan.className = "hitungan"; hitungan.id = "hitungan-" + k.kunci; hitungan.textContent = "0";
+      hitungan.title = "Jumlah refleksi di kolom ini";
+      var tombolTambah = document.createElement("button");
+      tombolTambah.type = "button"; tombolTambah.className = "tombol-tambah-kolom";
+      tombolTambah.textContent = "+";
+      tombolTambah.title = "Tulis refleksi di kolom " + k.judul;
+      tombolTambah.setAttribute("aria-label", "Tulis refleksi di kolom " + k.judul);
+      tombolTambah.addEventListener("click", function () { bukaFormTambah(k.kunci); });
+
+      baris.appendChild(ikon); baris.appendChild(judul);
+      baris.appendChild(hitungan); baris.appendChild(tombolTambah);
+
+      var pemandu = document.createElement("p");
+      pemandu.className = "pemandu-kolom"; pemandu.textContent = k.pemandu;
+
+      kepala.appendChild(baris); kepala.appendChild(pemandu);
+
+      var daftar = document.createElement("div");
+      daftar.className = "daftar-kartu"; daftar.id = "daftar-" + k.kunci;
+
+      kolom.appendChild(kepala); kolom.appendChild(daftar);
+      papanEl.appendChild(kolom);
+    });
+  }
+
+  function cocokCari(r) {
+    if (!kataCari) return true;
+    var gabung = [r.nama, r.sekolah, r.mapel, r.isi].join(" ").toLowerCase();
+    return gabung.indexOf(kataCari) !== -1;
+  }
+
+  function buatKartu(r) {
+    var disukai = ambilDisukai().indexOf(String(r.id)) !== -1;
+
+    var kartu = document.createElement("article");
+    kartu.className = "kartu" + (cocokCari(r) ? "" : " tersembunyi");
+    kartu.setAttribute("data-id", String(r.id));
+
+    var nama = document.createElement("div");
+    nama.className = "nama-guru"; nama.textContent = r.nama || "";
+    kartu.appendChild(nama);
+
+    var lencana = [];
+    if (r.sekolah && String(r.sekolah).trim()) lencana.push(String(r.sekolah).trim());
+    if (r.mapel && String(r.mapel).trim()) lencana.push(String(r.mapel).trim());
+    if (lencana.length) {
+      var barisLencana = document.createElement("div");
+      barisLencana.className = "lencana-baris";
+      lencana.forEach(function (teks) {
+        var s = document.createElement("span");
+        s.className = "lencana"; s.textContent = teks;
+        barisLencana.appendChild(s);
+      });
+      kartu.appendChild(barisLencana);
+    }
+
+    var isi = document.createElement("p");
+    isi.className = "isi-refleksi"; isi.textContent = r.isi || "";
+    kartu.appendChild(isi);
+
+    var kaki = document.createElement("div");
+    kaki.className = "kaki-kartu";
+
+    var waktu = document.createElement("span");
+    waktu.className = "waktu";
+    waktu.setAttribute("data-waktu", r.created_at || "");
+    waktu.textContent = waktuRelatif(r.created_at);
+    kaki.appendChild(waktu);
+
+    var btnSuka = document.createElement("button");
+    btnSuka.type = "button";
+    btnSuka.className = "btn-kecil btn-suka" + (disukai ? " disukai" : "");
+    btnSuka.textContent = "❤️ " + (Number(r.suka) || 0);
+    btnSuka.title = disukai ? "Anda sudah menyukai refleksi ini" : "Sukai refleksi ini";
+    btnSuka.setAttribute("aria-pressed", disukai ? "true" : "false");
+    btnSuka.setAttribute("aria-label", "Sukai refleksi dari " + (r.nama || "guru") +
+      ", saat ini " + (Number(r.suka) || 0) + " suka");
+    if (disukai) btnSuka.disabled = true;
+    btnSuka.addEventListener("click", function () { sukai(r, btnSuka); });
+    kaki.appendChild(btnSuka);
+
+    var btnUbah = document.createElement("button");
+    btnUbah.type = "button"; btnUbah.className = "btn-kecil"; btnUbah.textContent = "Ubah";
+    btnUbah.addEventListener("click", function () { bukaFormUbah(r); });
+    kaki.appendChild(btnUbah);
+
+    var btnHapus = document.createElement("button");
+    btnHapus.type = "button"; btnHapus.className = "btn-kecil"; btnHapus.textContent = "Hapus";
+    btnHapus.addEventListener("click", function () { bukaModalHapus(r); });
+    kaki.appendChild(btnHapus);
+
+    kartu.appendChild(kaki);
+    return kartu;
+  }
+
+  function renderSemua() {
+    KOLOM.forEach(function (k) {
+      var daftar = el("daftar-" + k.kunci);
+      var milikKolom = data.filter(function (r) { return r.kolom === k.kunci; });
+      el("hitungan-" + k.kunci).textContent = String(milikKolom.length);
+      daftar.textContent = "";
+
+      if (mode === "memuat") {
+        var memuat = document.createElement("div");
+        memuat.className = "kosong"; memuat.textContent = "Memuat refleksi…";
+        daftar.appendChild(memuat);
+        return;
+      }
+      milikKolom.forEach(function (r) { daftar.appendChild(buatKartu(r)); });
+
+      var terlihat = milikKolom.filter(cocokCari).length;
+      if (terlihat === 0) {
+        var kosong = document.createElement("div");
+        kosong.className = "kosong";
+        kosong.textContent = kataCari
+          ? "Tidak ada refleksi di kolom ini yang cocok dengan pencarian."
+          : "Belum ada refleksi di kolom ini. Jadilah yang pertama menulis — tekan tombol + di atas.";
+        daftar.appendChild(kosong);
+      }
+    });
+
+    statTotal.textContent = String(data.length);
+    var namaUnik = {};
+    data.forEach(function (r) {
+      var n = String(r.nama || "").trim().toLowerCase();
+      if (n) namaUnik[n] = true;
+    });
+    statGuru.textContent = String(Object.keys(namaUnik).length);
+
+    if (kataCari) {
+      var cocok = data.filter(cocokCari).length;
+      infoCari.textContent = "Menampilkan " + cocok + " dari " + data.length + " refleksi.";
+      infoCari.classList.add("tampil");
+    } else {
+      infoCari.textContent = "";
+      infoCari.classList.remove("tampil");
+    }
+
+    perbaruiStatus();
+  }
+
+  function perbaruiStatus() {
+    if (mode === "cloud") {
+      titikStatus.className = "titik hijau";
+      teksStatus.textContent = "Papan bersama aktif — " + data.length + " refleksi dari cloud";
+      spandukLokal.classList.remove("tampil");
+    } else if (mode === "lokal") {
+      titikStatus.className = "titik kuning";
+      teksStatus.textContent = "Mode lokal — " + data.length + " refleksi tersimpan di perangkat ini";
+      spandukLokal.classList.add("tampil");
+    } else {
+      titikStatus.className = "titik";
+      teksStatus.textContent = "Menyambung ke papan bersama…";
+      spandukLokal.classList.remove("tampil");
+    }
+    el("btn-admin").textContent = adminAktif() ? "Admin aktif — Keluar" : "Login Admin";
+  }
+
+  function perbaruiLabelWaktu() {
+    var label = papanEl.querySelectorAll("[data-waktu]");
+    for (var i = 0; i < label.length; i++) {
+      label[i].textContent = waktuRelatif(label[i].getAttribute("data-waktu"));
+    }
+  }
+
+  /* ---------- Suka ---------- */
+  function sukai(r, tombol) {
+    var daftarDisukai = ambilDisukai();
+    if (daftarDisukai.indexOf(String(r.id)) !== -1) return;
+    tombol.disabled = true;
+
+    function berhasil(jumlahBaru) {
+      r.suka = jumlahBaru;
+      tandaData = buatTanda(data);
+      daftarDisukai.push(String(r.id));
+      simpanDisukai(daftarDisukai);
+      tombol.textContent = "❤️ " + jumlahBaru;
+      tombol.classList.add("disukai");
+      tombol.title = "Anda sudah menyukai refleksi ini";
+      tombol.setAttribute("aria-pressed", "true");
+      tombol.setAttribute("aria-label", "Anda sudah menyukai refleksi dari " +
+        (r.nama || "guru") + ", saat ini " + jumlahBaru + " suka");
+    }
+
+    if (mode === "lokal") {
+      berhasil((Number(r.suka) || 0) + 1);
+      simpanLokal();
+      return;
+    }
+    rpc("suka_refleksi", { p_id: r.id }).then(function (hasil) {
+      var jumlah = (typeof hasil === "number") ? hasil : (Number(r.suka) || 0) + 1;
+      berhasil(jumlah);
+    }).catch(function (galat) {
+      tombol.disabled = false;
+      tampilToast(galat.message || "Gagal menyukai refleksi.");
+    });
+  }
+
+  /* ---------- Modal umum ---------- */
+  function bukaModal(id, fokusId) {
+    el(id).classList.add("tampil");
+    if (fokusId) setTimeout(function () { el(fokusId).focus(); }, 30);
+  }
+  function tutupModal(id) { el(id).classList.remove("tampil"); }
+  ["modal-form", "modal-hapus", "modal-admin"].forEach(function (id) {
+    el(id).addEventListener("click", function (e) {
+      if (e.target === el(id)) tutupModal(id);
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      ["modal-form", "modal-hapus", "modal-admin"].forEach(tutupModal);
+    }
+  });
+
+  function tampilGalat(id, pesan) {
+    var kotak = el(id);
+    if (pesan) { kotak.textContent = pesan; kotak.classList.add("tampil"); }
+    else { kotak.textContent = ""; kotak.classList.remove("tampil"); }
+  }
+
+  /* ---------- Formulir tulis / ubah ---------- */
+  var pilihanKolomEl = el("pilihan-kolom");
+  KOLOM.forEach(function (k) {
+    var label = document.createElement("label");
+    label.className = "pilih-" + k.kunci;
+    var radio = document.createElement("input");
+    radio.type = "radio"; radio.name = "kolom"; radio.value = k.kunci;
+    radio.setAttribute("aria-label", k.judul);
+    radio.addEventListener("change", perbaruiPemandu);
+    var teks = document.createElement("span");
+    teks.textContent = k.ikon + " " + k.judul;
+    label.appendChild(radio); label.appendChild(teks);
+    pilihanKolomEl.appendChild(label);
+  });
+
+  function kolomTerpilih() {
+    var radio = pilihanKolomEl.querySelector('input[name="kolom"]:checked');
+    return radio ? radio.value : "pemahaman";
+  }
+  function pilihKolom(kunci) {
+    var radio = pilihanKolomEl.querySelector('input[value="' + kunci + '"]');
+    if (radio) radio.checked = true;
+    perbaruiPemandu();
+  }
+  function perbaruiPemandu() {
+    var k = KOLOM.filter(function (x) { return x.kunci === kolomTerpilih(); })[0] || KOLOM[0];
+    el("kotak-pemandu").textContent = k.ikon + " " + k.pemandu;
+  }
+
+  function aturPetunjukKode() {
+    var petunjuk = el("petunjuk-kode");
+    var wajib = el("wajib-kode");
+    if (idDiubah && adminAktif()) {
+      petunjuk.textContent = "Anda login sebagai admin, jadi Kode Edit tidak wajib diisi.";
+      wajib.style.display = "none";
+    } else if (idDiubah) {
+      petunjuk.textContent = "Masukkan Kode Edit 4 digit yang Anda buat saat menulis refleksi ini.";
+      wajib.style.display = "";
+    } else {
+      petunjuk.textContent = "Buat kode 4 digit angka pilihan Anda sendiri dan ingat baik-baik — " +
+        "kode ini diperlukan untuk mengubah atau menghapus refleksi ini nanti.";
+      wajib.style.display = "";
+    }
+  }
+
+  function bukaFormTambah(kunciKolom) {
+    idDiubah = null;
+    el("form-refleksi").reset();
+    el("judul-modal-form").textContent = "Tulis Refleksi";
+    el("penjelas-modal-form").textContent =
+      "Isi nama dan refleksi Anda, lalu pilih kolom yang paling sesuai.";
+    tampilGalat("galat-form", "");
+    pilihKolom(kunciKolom || "pemahaman");
+    aturPetunjukKode();
+    bukaModal("modal-form", "input-nama");
+  }
+
+  function bukaFormUbah(r) {
+    idDiubah = r.id;
+    el("judul-modal-form").textContent = "Ubah Refleksi";
+    el("penjelas-modal-form").textContent =
+      "Ubah isi refleksi Anda, lalu simpan dengan Kode Edit yang sama seperti saat menulis.";
+    tampilGalat("galat-form", "");
+    el("input-nama").value = r.nama || "";
+    el("input-sekolah").value = r.sekolah || "";
+    el("input-mapel").value = r.mapel || "";
+    el("input-isi").value = r.isi || "";
+    el("input-kode").value = "";
+    pilihKolom(r.kolom || "pemahaman");
+    aturPetunjukKode();
+    bukaModal("modal-form", "input-isi");
+  }
+
+  el("btn-tulis").addEventListener("click", function () { bukaFormTambah("pemahaman"); });
+  el("btn-batal-form").addEventListener("click", function () { tutupModal("modal-form"); });
+
+  el("form-refleksi").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nama = el("input-nama").value.trim();
+    var sekolah = el("input-sekolah").value.trim();
+    var mapel = el("input-mapel").value.trim();
+    var isi = el("input-isi").value.trim();
+    var kode = el("input-kode").value.trim();
+    var kolom = kolomTerpilih();
+    var kodeWajib = !(idDiubah && adminAktif());
+
+    if (!nama) { tampilGalat("galat-form", "Nama guru wajib diisi."); el("input-nama").focus(); return; }
+    if (!isi) { tampilGalat("galat-form", "Isi refleksi wajib diisi."); el("input-isi").focus(); return; }
+    if (kodeWajib && !/^\d{4}$/.test(kode)) {
+      tampilGalat("galat-form", idDiubah
+        ? "Masukkan Kode Edit 4 digit angka Anda."
+        : "Buat Kode Edit berupa 4 digit angka, mis. 1234.");
+      el("input-kode").focus(); return;
+    }
+    tampilGalat("galat-form", "");
+
+    var tombol = el("btn-simpan");
+    tombol.disabled = true; tombol.textContent = "Menyimpan…";
+    function selesai() { tombol.disabled = false; tombol.textContent = "Simpan"; }
+
+    if (mode === "lokal") {
+      if (idDiubah) {
+        var target = data.filter(function (r) { return String(r.id) === String(idDiubah); })[0];
+        if (!target) { selesai(); tampilGalat("galat-form", "Refleksi tidak ditemukan."); return; }
+        if (!adminAktif() && String(target.kode || "") !== kode) {
+          selesai();
+          tampilGalat("galat-form", "Kode Edit tidak cocok. Periksa kembali kode Anda.");
+          return;
+        }
+        target.nama = nama; target.sekolah = sekolah; target.mapel = mapel;
+        target.kolom = kolom; target.isi = isi;
+        simpanLokal(); tandaData = buatTanda(data); renderSemua();
+        selesai(); tutupModal("modal-form");
+        tampilToast("Refleksi berhasil diubah.");
+      } else {
+        data.unshift({
+          id: idBaru(), created_at: new Date().toISOString(),
+          nama: nama, sekolah: sekolah, mapel: mapel, kolom: kolom, isi: isi,
+          suka: 0, kode: kode
+        });
+        simpanLokal(); tandaData = buatTanda(data); renderSemua();
+        selesai(); tutupModal("modal-form");
+        tampilToast("Refleksi tersimpan di perangkat ini. Terima kasih!");
+      }
+      return;
+    }
+
+    var janji = idDiubah
+      ? rpc("ubah_refleksi", {
+          p_id: idDiubah, p_kode: kode, p_nama: nama, p_sekolah: sekolah,
+          p_mapel: mapel, p_kolom: kolom, p_isi: isi
+        })
+      : rpc("tambah_refleksi", {
+          p_nama: nama, p_sekolah: sekolah, p_mapel: mapel,
+          p_kolom: kolom, p_isi: isi, p_kode: kode
+        });
+
+    janji.then(function () {
+      return muatCloud().catch(function () { /* data akan segar pada muat ulang berikutnya */ });
+    }).then(function () {
+      selesai(); tutupModal("modal-form");
+      tampilToast(idDiubah ? "Refleksi berhasil diubah." : "Refleksi tersimpan. Terima kasih!");
+    }).catch(function (galat) {
+      selesai();
+      tampilGalat("galat-form", galat.message || "Gagal menyimpan refleksi.");
+    });
+  });
+
+  /* ---------- Hapus ---------- */
+  function bukaModalHapus(r) {
+    idDihapus = r.id;
+    tampilGalat("galat-hapus", "");
+    el("input-kode-hapus").value = "";
+    el("penjelas-hapus").textContent = adminAktif()
+      ? "Anda login sebagai admin. Refleksi dari " + (r.nama || "guru ini") +
+        " akan dihapus permanen dari papan."
+      : "Refleksi dari " + (r.nama || "guru ini") +
+        " akan dihapus permanen. Masukkan Kode Edit untuk melanjutkan.";
+    el("bungkus-kode-hapus").style.display = adminAktif() ? "none" : "";
+    bukaModal("modal-hapus", adminAktif() ? "btn-konfirmasi-hapus" : "input-kode-hapus");
+  }
+  el("btn-batal-hapus").addEventListener("click", function () { tutupModal("modal-hapus"); });
+
+  el("form-hapus").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var kode = el("input-kode-hapus").value.trim();
+    if (!adminAktif() && !/^\d{4}$/.test(kode)) {
+      tampilGalat("galat-hapus", "Masukkan Kode Edit 4 digit angka Anda.");
+      el("input-kode-hapus").focus(); return;
+    }
+    tampilGalat("galat-hapus", "");
+    var tombol = el("btn-konfirmasi-hapus");
+    tombol.disabled = true; tombol.textContent = "Menghapus…";
+    function selesai() { tombol.disabled = false; tombol.textContent = "Hapus"; }
+
+    if (mode === "lokal") {
+      var target = data.filter(function (r) { return String(r.id) === String(idDihapus); })[0];
+      if (!target) { selesai(); tampilGalat("galat-hapus", "Refleksi tidak ditemukan."); return; }
+      if (!adminAktif() && String(target.kode || "") !== kode) {
+        selesai();
+        tampilGalat("galat-hapus", "Kode Edit tidak cocok. Periksa kembali kode Anda.");
+        return;
+      }
+      data = data.filter(function (r) { return String(r.id) !== String(idDihapus); });
+      simpanLokal(); tandaData = buatTanda(data); renderSemua();
+      selesai(); tutupModal("modal-hapus");
+      tampilToast("Refleksi telah dihapus.");
+      return;
+    }
+
+    rpc("hapus_refleksi", { p_id: idDihapus, p_kode: adminAktif() ? "" : kode })
+      .then(function () {
+        return muatCloud().catch(function () {});
+      }).then(function () {
+        selesai(); tutupModal("modal-hapus");
+        tampilToast("Refleksi telah dihapus.");
+      }).catch(function (galat) {
+        selesai();
+        tampilGalat("galat-hapus", galat.message || "Gagal menghapus refleksi.");
+      });
+  });
+
+  /* ---------- Login admin ---------- */
+  el("btn-admin").addEventListener("click", function () {
+    if (adminAktif()) {
+      try { sessionStorage.removeItem(KUNCI_TOKEN); } catch (e) {}
+      perbaruiStatus();
+      tampilToast("Anda telah keluar dari mode admin.");
+      return;
+    }
+    tampilGalat("galat-admin", "");
+    el("form-admin").reset();
+    bukaModal("modal-admin", "input-email-admin");
+  });
+  el("btn-batal-admin").addEventListener("click", function () { tutupModal("modal-admin"); });
+
+  el("form-admin").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = el("input-email-admin").value.trim();
+    var sandi = el("input-sandi-admin").value;
+    if (!email || !sandi) {
+      tampilGalat("galat-admin", "Email dan kata sandi wajib diisi.");
+      return;
+    }
+    tampilGalat("galat-admin", "");
+    var tombol = el("btn-masuk-admin");
+    tombol.disabled = true; tombol.textContent = "Masuk…";
+
+    fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email: email, password: sandi })
+    }).then(function (respons) {
+      return respons.text().then(function (teks) {
+        var isi = null;
+        if (teks) { try { isi = JSON.parse(teks); } catch (err) { isi = null; } }
+        if (!respons.ok) throw new Error(pesanGalatDari(isi, respons.status));
+        return isi;
+      });
+    }).then(function (isi) {
+      if (!isi || !isi.access_token) throw new Error("Login gagal: token tidak diterima.");
+      try { sessionStorage.setItem(KUNCI_TOKEN, isi.access_token); } catch (err) {}
+      tombol.disabled = false; tombol.textContent = "Masuk";
+      tutupModal("modal-admin");
+      perbaruiStatus();
+      tampilToast("Login admin berhasil.");
+      if (mode === "lokal") muatCloud().catch(function () {});
+    }).catch(function (galat) {
+      tombol.disabled = false; tombol.textContent = "Masuk";
+      tampilGalat("galat-admin", galat.message || "Login gagal.");
+    });
+  });
+
+  /* ---------- Cari, sambung ulang, cetak ---------- */
+  inputCari.addEventListener("input", function () {
+    kataCari = inputCari.value.trim().toLowerCase();
+    renderSemua();
+  });
+
+  el("btn-sambung-ulang").addEventListener("click", function () {
+    var tombol = el("btn-sambung-ulang");
+    tombol.disabled = true; tombol.textContent = "Menyambung…";
+    muatCloud().then(function () {
+      tombol.disabled = false; tombol.textContent = "Coba sambung ulang";
+      tampilToast("Berhasil tersambung ke papan bersama.");
+    }).catch(function () {
+      tombol.disabled = false; tombol.textContent = "Coba sambung ulang";
+      tampilToast("Papan bersama belum bisa dihubungi. Masih mode lokal.");
+    });
+  });
+
+  el("btn-cetak").addEventListener("click", function () {
+    try {
+      el("cetak-tanggal").textContent = "Rekap dicetak pada " +
+        new Intl.DateTimeFormat("id-ID", {
+          weekday: "long", day: "numeric", month: "long", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        }).format(new Date()) + " • " + data.length + " refleksi";
+    } catch (e) { el("cetak-tanggal").textContent = ""; }
+    window.print();
+  });
+
+  /* ---------- Mulai ---------- */
+  buatKolom();
+  perbaruiPemandu();
+  renderSemua();
+  muatAwal();
+})();
+</script>
+</body>
+</html>
