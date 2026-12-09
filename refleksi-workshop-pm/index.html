@@ -8,17 +8,21 @@
 <title>Refleksi Guru — Workshop Pembelajaran Mendalam</title>
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
   body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     background: linear-gradient(180deg, #dbeafe 0, #eff6ff 260px, #f4f8fd 100%);
     color: #16324f;
     line-height: 1.5;
+    overflow-x: clip; max-width: 100%;
+    overflow-wrap: break-word;
     padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
   button, input, textarea, select { font: inherit; }
   button { cursor: pointer; }
+  img, svg, video, canvas { max-width: 100%; height: auto; }
+  button, input, textarea, select { max-width: 100%; min-width: 0; }
   button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
     outline: 3px solid #93c5fd; outline-offset: 2px;
   }
@@ -57,6 +61,29 @@
   .btn-utama { background: #2563eb; color: #fff; }
   .btn-bahaya { background: #dc2626; color: #fff; }
   .btn-abu { background: #e2e8f0; color: #334155; }
+
+  /* Navigasi cepat kolom: hanya untuk layar kecil (HP) */
+  .navigasi-kolom {
+    display: none; position: sticky; top: 0; z-index: 40;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    padding: 8px 12px;
+    background: rgba(239, 246, 255, .97);
+    border-bottom: 1px solid #bfdbfe;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, .12);
+  }
+  .chip-kolom {
+    border: 0; border-radius: 12px; min-height: 54px; padding: 7px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font-weight: 800; font-size: .74rem; letter-spacing: -.01em; line-height: 1.2; text-align: center;
+    white-space: nowrap;
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .chip-kolom:active { filter: brightness(.96); }
+  .chip-ikon { font-size: 1.05rem; line-height: 1.15; }
+  .chip-pemahaman { background: #dbeafe; color: #1d4ed8; }
+  .chip-berkesan { background: #fce7f3; color: #be185d; }
+  .chip-rencana { background: #d1fae5; color: #047857; }
+  .chip-tantangan { background: #fef3c7; color: #b45309; }
 
   main { max-width: 1440px; margin: 0 auto; padding: 20px 16px 8px; }
 
@@ -147,7 +174,7 @@
   .waktu { font-size: .8rem; color: #7b93a9; margin-right: auto; }
   .btn-kecil {
     border: 1px solid #d7e5f2; background: #f4f9fd; color: #2b5170;
-    border-radius: 999px; padding: 7px 13px; min-height: 36px;
+    border-radius: 999px; padding: 8px 14px; min-height: 40px;
     font-size: .85rem; font-weight: 700;
   }
   .btn-kecil:hover { background: #e6f0fa; }
@@ -264,20 +291,92 @@
   .toast.tampil { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   /* ---------- Responsif ---------- */
+  /* Tablet: 2 kolom */
   @media (max-width: 1100px) { .papan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* HP (termasuk lebar 360px): 1 kolom penuh, tanpa gulir menyamping */
   @media (max-width: 760px) {
-    .panel-atas { grid-template-columns: 1fr; }
-    .tombol-kepala { margin-left: 0; }
-    .tombol-kepala .btn { flex: 1 1 auto; }
+    header.kepala { padding: 20px 16px 18px; }
+    header.kepala h1 { font-size: 1.6rem; line-height: 1.15; overflow-wrap: anywhere; word-break: break-word; }
+    header.kepala .subjudul { font-size: 1rem; overflow-wrap: anywhere; word-break: break-word; }
+    .baris-kepala { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; }
+    .status-koneksi {
+      justify-content: center; text-align: center; padding: 9px 12px; font-size: .9rem;
+      overflow-wrap: anywhere; word-break: break-word;
+    }
+    #teks-status { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .tombol-kepala {
+      margin-left: 0; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .tombol-kepala .btn {
+      min-height: 48px; padding: 10px 8px; font-size: .95rem;
+      white-space: normal; overflow-wrap: anywhere; word-break: break-word;
+    }
+    #btn-tulis { grid-column: 1 / -1; }
+    .navigasi-kolom { display: grid; }
+    main { padding: 16px 12px 4px; width: 100%; }
+    .spanduk-lokal { padding: 14px; }
+    .spanduk-lokal .btn { width: 100%; min-height: 44px; }
+    .panel-atas { grid-template-columns: 1fr; padding: 17px 16px; gap: 16px; }
+    .panel-atas > div { min-width: 0; }
+    .panel-atas h2 { font-size: 1.08rem; overflow-wrap: anywhere; word-break: break-word; }
+    .panel-atas p { overflow-wrap: anywhere; word-break: break-word; }
+    .statistik { width: 100%; gap: 10px; }
+    .kotak-stat { min-width: 0; padding: 11px 6px; }
+    .kotak-stat .angka { font-size: 1.65rem; }
+    .kotak-stat .label { font-size: .8rem; overflow-wrap: anywhere; word-break: break-word; }
+    .kotak-cari { min-width: 0; }
+    .kotak-cari input { min-height: 48px; padding: 11px 13px; font-size: 16px; }
+    .papan { grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+    .kolom { min-width: 0; min-height: 0; scroll-margin-top: 86px; }
+    .kepala-kolom { padding: 15px 14px 13px; }
+    .ikon-kolom { font-size: 1.4rem; flex: none; }
+    .kepala-kolom h2 { font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .hitungan { flex: none; }
+    .tombol-tambah-kolom { width: 44px; height: 44px; font-size: 1.45rem; }
+    .pemandu-kolom { font-size: .92rem; overflow-wrap: anywhere; word-break: break-word; }
+    .daftar-kartu { padding: 12px 11px 14px; }
+    .kosong { padding: 20px 12px; overflow-wrap: anywhere; word-break: break-word; }
+    .kartu { padding: 15px 15px 12px; min-width: 0; }
+    .nama-guru { font-size: 1rem; word-break: break-word; }
+    .isi-refleksi { font-size: 1rem; line-height: 1.6; word-break: break-word; }
+    .kaki-kartu { gap: 8px; }
+    .waktu { font-size: .82rem; flex: 1 1 110px; min-width: 0; overflow-wrap: anywhere; }
+    .btn-kecil { min-height: 42px; padding: 8px 14px; font-size: .9rem; }
+    footer.kaki { padding: 24px 16px 32px; }
+    footer.kaki .nama-sekolah { font-size: 1.02rem; overflow-wrap: anywhere; word-break: break-word; }
+    footer.kaki .sub-kaki { font-size: .86rem; overflow-wrap: anywhere; word-break: break-word; }
+    /* Modal hampir selebar layar, bisa digulir, isian 16px anti-zoom */
+    .lapisan-modal { padding: 10px; align-items: center; }
+    .kotak-modal {
+      width: calc(100vw - 20px); max-width: calc(100vw - 20px);
+      max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 20px 17px 16px; border-radius: 16px;
+    }
+    .kotak-modal h2 { font-size: 1.25rem; overflow-wrap: anywhere; word-break: break-word; }
+    .kotak-modal .penjelas { font-size: .94rem; overflow-wrap: anywhere; word-break: break-word; }
+    .kolom-form input[type="text"], .kolom-form input[type="email"],
+    .kolom-form input[type="password"], .kolom-form textarea {
+      min-height: 48px; font-size: 16px; padding: 11px 13px;
+    }
+    .kolom-form textarea { min-height: 128px; }
+    .tautan-ganti { min-height: 44px; padding: 8px 4px; }
+    .label-kolom-terpilih { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+    .kotak-pemandu { overflow-wrap: anywhere; word-break: break-word; }
+    .tombol-modal { gap: 8px; }
+    .tombol-modal .btn { flex: 1 1 130px; min-height: 50px; font-size: 1rem; padding: 11px 12px; }
+    /* Rekap satu kolom, tombol besar */
+    .bar-rekap { flex-direction: column; align-items: stretch; padding: 14px; }
+    .bar-rekap p { flex: none; overflow-wrap: anywhere; word-break: break-word; }
+    .bar-rekap .btn { width: 100%; min-height: 50px; font-size: 1rem; }
+    body.mode-rekap .papan { display: block; }
+    body.mode-rekap .kolom { margin-bottom: 18px; }
+    .toast { width: calc(100vw - 24px); max-width: calc(100vw - 24px); border-radius: 16px; padding: 12px 16px; }
   }
   @media (max-width: 620px) {
-    .papan { grid-template-columns: 1fr; }
     .pemilih-kolom { grid-template-columns: 1fr; }
-    .kartu-pemilih { min-height: 0; }
-    header.kepala { padding: 22px 16px 20px; }
-    main { padding: 16px 12px 4px; }
-    .kotak-modal { padding: 20px 17px 16px; }
-    .tombol-modal .btn { flex: 1; }
+    .kartu-pemilih { min-height: 0; padding: 15px 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -292,6 +391,7 @@
   }
   .bar-rekap p { margin: 0; flex: 1 1 240px; }
   body.mode-rekap .bar-rekap { display: flex; }
+  body.mode-rekap .navigasi-kolom { display: none !important; }
   body.mode-rekap .baris-kepala, body.mode-rekap .panel-atas,
   body.mode-rekap .spanduk-lokal, body.mode-rekap .tombol-tambah-kolom,
   body.mode-rekap .kaki-kartu, body.mode-rekap .kosong { display: none !important; }
@@ -306,7 +406,7 @@
     body { background: #fff; padding-bottom: 0; }
     header.kepala { background: #fff; color: #000; box-shadow: none; padding: 0 0 10px; }
     header.kepala .subjudul { color: #333; }
-    .baris-kepala, .panel-atas, .spanduk-lokal, .bar-rekap, .lapisan-modal, .toast,
+    .navigasi-kolom, .baris-kepala, .panel-atas, .spanduk-lokal, .bar-rekap, .lapisan-modal, .toast,
     .tombol-tambah-kolom, .kaki-kartu, .kosong { display: none !important; }
     .cetak-tanggal { display: block; color: #444; font-size: .9rem; margin: 0 0 14px; }
     main { padding: 0; max-width: none; }
@@ -348,6 +448,21 @@
     </div>
   </div>
 </header>
+
+<nav class="navigasi-kolom" aria-label="Navigasi cepat kolom refleksi">
+  <button type="button" class="chip-kolom chip-pemahaman" data-tujuan="kolom-pemahaman">
+    <span class="chip-ikon" aria-hidden="true">💡</span><span>Pemahaman</span>
+  </button>
+  <button type="button" class="chip-kolom chip-berkesan" data-tujuan="kolom-berkesan">
+    <span class="chip-ikon" aria-hidden="true">❤️</span><span>Berkesan</span>
+  </button>
+  <button type="button" class="chip-kolom chip-rencana" data-tujuan="kolom-rencana">
+    <span class="chip-ikon" aria-hidden="true">🎯</span><span>Rencana</span>
+  </button>
+  <button type="button" class="chip-kolom chip-tantangan" data-tujuan="kolom-tantangan">
+    <span class="chip-ikon" aria-hidden="true">🤝</span><span>Tantangan</span>
+  </button>
+</nav>
 
 <main>
   <p class="cetak-tanggal" id="cetak-tanggal"></p>
@@ -687,6 +802,7 @@
     KOLOM.forEach(function (k) {
       var kolom = document.createElement("section");
       kolom.className = "kolom kolom-" + k.kunci;
+      kolom.id = "kolom-" + k.kunci;
       kolom.setAttribute("aria-label", k.judul);
 
       var kepala = document.createElement("div");
@@ -1223,6 +1339,18 @@
     }).catch(function (galat) {
       selesai();
       tampilGalat("galat-reset", galat.message || "Gagal mengubah kata sandi.");
+    });
+  });
+
+  /* ---------- Navigasi cepat kolom (layar kecil) ---------- */
+  var chipKolom = document.querySelectorAll(".chip-kolom");
+  Array.prototype.forEach.call(chipKolom, function (chip) {
+    chip.addEventListener("click", function () {
+      var tujuan = el(chip.getAttribute("data-tujuan"));
+      if (!tujuan) return;
+      var kurangiGerak = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      tujuan.scrollIntoView({ behavior: kurangiGerak ? "auto" : "smooth", block: "start" });
     });
   });
 
