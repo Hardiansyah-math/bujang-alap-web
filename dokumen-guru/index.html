@@ -104,8 +104,8 @@ addBtn('☰ Daftar Cek Dokumen',checklist);
 const lk=document.createElement('a');lk.href='https://bujang-alap-web.my.id/panduan-mapel-fase-d/?v=2';lk.target='_blank';lk.rel='noopener';
 lk.innerHTML='📘 Panduan Mapel Fase D ↗';lk.style.cssText='display:flex;gap:10px;align-items:center;color:#fbbf24;padding:10px 12px;border-radius:10px;font-size:14.5px;text-decoration:none;font-weight:600';
 nav.appendChild(lk);
-const pr=document.createElement('a');pr.href='https://bujang-alap-web.my.id/prompter/';pr.target='_blank';pr.rel='noopener';
-pr.innerHTML='📝 Papan Prompter RPP ↗';pr.style.cssText=lk.style.cssText;nav.appendChild(pr);
+const prm=document.createElement('a');prm.href='https://bujang-alap-web.my.id/prompter/';prm.target='_blank';prm.rel='noopener';
+prm.innerHTML='📝 Papan Prompter RPP ↗';prm.style.cssText=lk.style.cssText;nav.appendChild(prm);
 let lastCat='';
 DOCS.forEach(d=>{if(d.cat!==lastCat){lastCat=d.cat;const c=document.createElement('div');c.className='cat';c.textContent=d.cat;nav.appendChild(c)}
 addBtn('▤ '+esc(d.name)+(d.star?' <span class="star">★</span>':''),()=>showDoc(d))});
