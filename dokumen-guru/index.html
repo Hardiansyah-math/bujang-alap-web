@@ -87,7 +87,7 @@ sheet.innerHTML=`<div class="doc"><h2>${esc(d.name)}</h2><p style="text-align:ce
 <table><tr><th style="width:36%">Keterangan</th><th>Isi</th></tr>
 <tr><td>Nama Guru</td><td id="fNama"></td></tr><tr><td>Mata Pelajaran</td><td id="fMapel"></td></tr>
 <tr><td>Kelas / Fase</td><td id="fKelas"></td></tr><tr><td>Kategori</td><td>${esc(d.cat)}</td></tr></table>
-<p>${esc(d.desc)}</p>
+<p>${esc(d.desc)}${['Perencanaan','Bahan Ajar'].includes(d.cat)?' Rujukannya: <a href="https://bujang-alap-web.my.id/panduan-mapel-fase-d/?v=2" target="_blank" rel="noopener">Panduan Mapel Fase D</a>.':''}</p>
 <table id="tbl"><tr>${d.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>
 ${rows.map(r=>`<tr>${d.cols.map((c,j)=>`<td contenteditable="true">${esc(r[j]||'')}</td>`).join('')}</tr>`).join('')}</table>
 <div class="sig"><div>Mengetahui,<br>Kepala Sekolah<br><br><br><br><b>Kartina Wati, S.Ag</b></div>
@@ -99,6 +99,9 @@ store.set('dokguru-'+current.id,trs.map(tr=>[...tr.cells].map(td=>td.textContent
 function addBtn(label,fn){const b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn()};nav.appendChild(b);return b}
 addBtn('▦ Dashboard',cover).classList.add('on');
 addBtn('☰ Daftar Cek Dokumen',checklist);
+const lk=document.createElement('a');lk.href='https://bujang-alap-web.my.id/panduan-mapel-fase-d/?v=2';lk.target='_blank';lk.rel='noopener';
+lk.innerHTML='📘 Panduan Mapel Fase D ↗';lk.style.cssText='display:flex;gap:10px;align-items:center;color:#fbbf24;padding:10px 12px;border-radius:10px;font-size:14.5px;text-decoration:none;font-weight:600';
+nav.appendChild(lk);
 let lastCat='';
 DOCS.forEach(d=>{if(d.cat!==lastCat){lastCat=d.cat;const c=document.createElement('div');c.className='cat';c.textContent=d.cat;nav.appendChild(c)}
 addBtn('▤ '+esc(d.name)+(d.star?' <span class="star">★</span>':''),()=>showDoc(d))});
